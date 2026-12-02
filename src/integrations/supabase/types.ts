@@ -691,6 +691,7 @@ export type Database = {
       }
       nb_point_reveal: { Args: { p_secret: string }; Returns: undefined }
       nb_point_start: { Args: { p_secret: string }; Returns: undefined }
+      nb_region: { Args: { p_lat: number; p_lng: number }; Returns: string }
       nb_save_setup: {
         Args: {
           p_city: string
@@ -715,6 +716,10 @@ export type Database = {
       nb_set_origin: {
         Args: { p_enabled: boolean; p_name: string; p_secret: string }
         Returns: Json
+      }
+      nb_trip_region: {
+        Args: { p_code: string; p_secret: string }
+        Returns: string
       }
       new_game: { Args: { p_secret: string }; Returns: undefined }
       next_clue: {

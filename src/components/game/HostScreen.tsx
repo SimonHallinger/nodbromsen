@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { TrainVideoBackdrop } from "@/components/train/TrainVideoBackdrop";
+import { isTrainRegion, type TrainRegion } from "@/lib/game/trainRegion";
 import { QuizPointStage } from "@/components/game/QuizPointStage";
 import { Button } from "@/components/ui/button";
 import { hasPendingAnswers } from "@/lib/game/progression";
@@ -62,6 +63,17 @@ export function HostScreen({ code }: { code: string }) {
       setFx({ key: lb.seq, team: teams.find((t) => t.id === lb.team_id), points: lb.points ?? 0 });
     } else seenSeq.current = lb.seq;
   }, [lb.seq, room, teams, lb.team_id, lb.points]);
+  // pick the train video for this round's region (host-only RPC; never exposes the city)
+  const [region, setRegion] = useState<TrainRegion>("nordic");
+  const tripKey = room && room.phase !== "lobby" ? room.trip_index : null;
+  useEffect(() => {
+    if (!isHost || !secret || tripKey === null) return;
+    let alive = true;
+    void supabase.rpc("nb_trip_region", { p_code: code, p_secret: secret }).then(({ data }) => {
+      if (alive) setRegion(isTrainRegion(data) ? data : "nordic");
+    });
+    return () => { alive = false; };
+  }, [isHost, secret, tripKey, code]);
   // read each new clue aloud (voice Daniel); stop when paused or leaving the clue
   const [voice, setVoice] = useState(true);
   const spokenFor = useRef("");
@@ -161,7 +173,7 @@ export function HostScreen({ code }: { code: string }) {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-background" onMouseMove={poke}>
       <div className="@container relative aspect-video overflow-hidden" style={{ width: "min(100vw, 177.78vh)" }}>
-        <TrainVideoBackdrop paused={paused || waitingForAnswers || trainMode !== "travel"} />
+        <TrainVideoBackdrop region={region} paused={paused || waitingForAnswers || trainMode !== "travel"} />
         <div key={fx?.key ?? "still"} className={`absolute inset-0 p-[4.5cqw] ${fx ? "animate-shake" : ""}`}>
           {phase !== "lobby" && (
             <div className="flex items-start justify-between gap-[2cqw]">
