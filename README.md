@@ -1,6 +1,4 @@
-# På spåret
-
-Implement exactly the screenshot and nothing else
+# På spåret med en twist
 
 This project was built with [Lovable](https://lovable.dev).
 
