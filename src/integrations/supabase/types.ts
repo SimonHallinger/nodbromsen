@@ -683,6 +683,10 @@ export type Database = {
         Args: { accepts: string[]; ans: string }
         Returns: boolean
       }
+      nb_nearest_video: {
+        Args: { p_lat: number; p_lng: number }
+        Returns: string
+      }
       nb_norm: { Args: { t: string }; Returns: string }
       nb_origin_cities: { Args: Record<PropertyKey, never>; Returns: string[] }
       nb_point_guess: {
@@ -718,6 +722,10 @@ export type Database = {
         Returns: Json
       }
       nb_trip_region: {
+        Args: { p_code: string; p_secret: string }
+        Returns: string
+      }
+      nb_trip_video: {
         Args: { p_code: string; p_secret: string }
         Returns: string
       }

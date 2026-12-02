@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import type { TrainRegion } from "@/lib/game/trainRegion";
+import type { TrainVideoKey } from "@/lib/game/trainVideo";
 import { TRAIN_VIDEOS } from "./trainVideos";
 
-export function TrainVideoBackdrop({ paused, region = "nordic" }: { paused: boolean; region?: TrainRegion }) {
+export function TrainVideoBackdrop({ paused, region = "norway" }: { paused: boolean; region?: TrainVideoKey }) {
   const video = useRef<HTMLVideoElement>(null);
   const [reducedMotion, setReducedMotion] = useState(true);
   const clip = TRAIN_VIDEOS[region];

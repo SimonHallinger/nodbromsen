@@ -1,4 +1,4 @@
-import type { TrainRegion } from "@/lib/game/trainRegion";
+import type { TrainVideoKey } from "@/lib/game/trainVideo";
 import norway from "@/assets/train-cab-norway.mp4.asset.json";
 import norwayPoster from "@/assets/train-cab-norway.jpg.asset.json";
 import central from "@/assets/train-cab-central.mp4.asset.json";
@@ -27,15 +27,4 @@ const V = {
   oceania: { video: oceania.url, poster: oceaniaPoster.url, credit: "Panamitsu", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
 } satisfies Record<string, TrainVideo>;
 
-// No free cab-ride footage found for southern Europe or Africa/Middle East: nearest look-alike is used.
-export const TRAIN_VIDEOS: Record<TrainRegion, TrainVideo> = {
-  nordic: V.norway,
-  central: V.central,
-  south: V.central,
-  east: V.east,
-  asia: V.asia,
-  northamerica: V.northamerica,
-  southamerica: V.southamerica,
-  africa: V.southamerica,
-  oceania: V.oceania,
-};
+export const TRAIN_VIDEOS: Record<TrainVideoKey, TrainVideo> = V;

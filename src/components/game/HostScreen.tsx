@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { TrainVideoBackdrop } from "@/components/train/TrainVideoBackdrop";
-import { isTrainRegion, type TrainRegion } from "@/lib/game/trainRegion";
+import { isTrainVideoKey, type TrainVideoKey } from "@/lib/game/trainVideo";
 import { QuizPointStage } from "@/components/game/QuizPointStage";
 import { Button } from "@/components/ui/button";
 import { hasPendingAnswers } from "@/lib/game/progression";
@@ -63,14 +63,14 @@ export function HostScreen({ code }: { code: string }) {
       setFx({ key: lb.seq, team: teams.find((t) => t.id === lb.team_id), points: lb.points ?? 0 });
     } else seenSeq.current = lb.seq;
   }, [lb.seq, room, teams, lb.team_id, lb.points]);
-  // pick the train video for this round's region (host-only RPC; never exposes the city)
-  const [region, setRegion] = useState<TrainRegion>("nordic");
+  // pick the train video for the video filmed nearest this round's city (host-only RPC; never exposes the city)
+  const [region, setRegion] = useState<TrainVideoKey>("norway");
   const tripKey = room && room.phase !== "lobby" ? room.trip_index : null;
   useEffect(() => {
     if (!isHost || !secret || tripKey === null) return;
     let alive = true;
-    void supabase.rpc("nb_trip_region", { p_code: code, p_secret: secret }).then(({ data }) => {
-      if (alive) setRegion(isTrainRegion(data) ? data : "nordic");
+    void supabase.rpc("nb_trip_video", { p_code: code, p_secret: secret }).then(({ data }) => {
+      if (alive) setRegion(isTrainVideoKey(data) ? data : "norway");
     });
     return () => { alive = false; };
   }, [isHost, secret, tripKey, code]);
