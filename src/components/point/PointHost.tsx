@@ -7,6 +7,7 @@ import { usePointRoom } from "@/lib/point/usePointRoom";
 import { pointScores } from "@/lib/point/types";
 import { playerOrigin } from "@/lib/game/publicUrl";
 import { errMsg } from "@/lib/game/types";
+import { GlobeBoundary, GlobeFallback, hasWebGL } from "./GlobeBoundary";
 
 const Globe = lazy(() => import("./Globe"));
 
@@ -16,6 +17,8 @@ export function PointHost({ code }: { code: string }) {
   const [isHost, setIsHost] = useState<boolean | null>(null);
   const [origin, setOrigin] = useState("");
   const [now, setNow] = useState(() => Date.now());
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+  useEffect(() => { setWebgl(hasWebGL()); }, []);
 
   useEffect(() => {
     setOrigin(playerOrigin(window.location));
@@ -61,9 +64,13 @@ export function PointHost({ code }: { code: string }) {
 
   return (
     <main className="relative h-dvh overflow-hidden bg-[#070b16]">
-      <Suspense fallback={null}>
-        <Globe target={target} arrows={arrows} spin={room.phase !== "round"} />
-      </Suspense>
+      {webgl === false ? <GlobeFallback /> : webgl && (
+        <GlobeBoundary>
+          <Suspense fallback={null}>
+            <Globe target={target} arrows={arrows} spin={room.phase !== "round"} />
+          </Suspense>
+        </GlobeBoundary>
+      )}
 
       {room.phase === "lobby" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-start p-[4vw]">
