@@ -5,19 +5,20 @@ import { Button } from "@/components/ui/button";
 const storageKey = "pa-sparet-theme";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
 
   useEffect(() => {
     try {
-      const savedDark = localStorage.getItem(storageKey) === "dark";
+      const savedDark = localStorage.getItem(storageKey) !== "light";
       document.documentElement.classList.toggle("dark", savedDark);
       setDark(savedDark);
     } catch {
+      document.documentElement.classList.add("dark");
       // Theme switching still works when browser storage is unavailable.
     }
     const sync = (event: StorageEvent) => {
       if (event.key !== storageKey) return;
-      const savedDark = event.newValue === "dark";
+      const savedDark = event.newValue !== "light";
       document.documentElement.classList.toggle("dark", savedDark);
       setDark(savedDark);
     };

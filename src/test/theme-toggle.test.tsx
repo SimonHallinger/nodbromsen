@@ -9,12 +9,13 @@ describe("Theme preference", () => {
   });
   afterEach(cleanup);
 
-  it("keeps light mode as the default", () => {
+  it("uses dark mode as the default", () => {
     render(<ThemeToggle />);
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 
   it("switches to dark mode and remembers it after remounting", () => {
+    localStorage.setItem("pa-sparet-theme", "light");
     const first = render(<ThemeToggle />);
     fireEvent.click(screen.getByRole("button", { name: "Byt till mörkt läge" }));
     expect(document.documentElement.classList.contains("dark")).toBe(true);
@@ -31,5 +32,18 @@ describe("Theme preference", () => {
     fireEvent.click(screen.getByRole("button", { name: "Byt till ljust läge" }));
     expect(document.documentElement.classList.contains("dark")).toBe(false);
     expect(localStorage.getItem("pa-sparet-theme")).toBe("light");
+  });
+
+  it("restores a saved light preference", () => {
+    localStorage.setItem("pa-sparet-theme", "light");
+    render(<ThemeToggle />);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+  });
+
+  it("returns to the dark default when the saved preference is removed", () => {
+    localStorage.setItem("pa-sparet-theme", "light");
+    render(<ThemeToggle />);
+    fireEvent(window, new StorageEvent("storage", { key: "pa-sparet-theme", newValue: null }));
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 });
