@@ -55,9 +55,10 @@ export function PointHost({ code }: { code: string }) {
 
   const url = origin ? `${origin}/peka/play/${code}` : "";
   const remaining = Math.max(0, endsAt - now);
-  const target = room.phase === "reveal" && room.city_lat != null && room.city_lng != null && room.city_name
+  const revealed = room.phase === "reveal";
+  const target = (revealed || room.phase === "round") && room.city_lat != null && room.city_lng != null && room.city_name
     ? { name: room.city_name, lat: room.city_lat, lng: room.city_lng } : null;
-  const arrows = target ? roundGuesses.filter((g) => g.heading != null).map((g) => {
+  const arrows = target && revealed ? roundGuesses.filter((g) => g.heading != null).map((g) => {
     const t = teams.find((x) => x.id === g.team_id);
     return { id: g.id, color: t?.color ?? "#fff", label: `${t?.name ?? "?"} ${Math.round(g.error_deg ?? 0)}°`, heading: g.heading ?? 0 };
   }) : [];
@@ -67,7 +68,7 @@ export function PointHost({ code }: { code: string }) {
       {webgl === false ? <GlobeFallback /> : webgl && (
         <GlobeBoundary>
           <Suspense fallback={null}>
-            <Globe target={target} arrows={arrows} spin={room.phase !== "round"} />
+            <Globe target={target} revealed={revealed} arrows={arrows} spin={room.phase !== "round"} />
           </Suspense>
         </GlobeBoundary>
       )}
