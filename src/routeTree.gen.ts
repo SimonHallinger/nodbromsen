@@ -14,6 +14,7 @@ import { Route as HostCodeRouteImport } from './routes/host.$code'
 import { Route as PlayCodeRouteImport } from './routes/play.$code'
 import { Route as SetupCodeRouteImport } from './routes/setup.$code'
 import { Route as ApiPublicClueSuggestionsRouteImport } from './routes/api/public/clue-suggestions'
+import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
 import { Route as PekaHostCodeRouteImport } from './routes/peka.host.$code'
 import { Route as PekaPlayCodeRouteImport } from './routes/peka.play.$code'
 
@@ -43,6 +44,11 @@ const ApiPublicClueSuggestionsRoute =
     path: '/api/public/clue-suggestions',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicTtsRoute = ApiPublicTtsRouteImport.update({
+  id: '/api/public/tts',
+  path: '/api/public/tts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PekaHostCodeRoute = PekaHostCodeRouteImport.update({
   id: '/peka/host/$code',
   path: '/peka/host/$code',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/play/$code': typeof PlayCodeRoute
   '/setup/$code': typeof SetupCodeRoute
   '/api/public/clue-suggestions': typeof ApiPublicClueSuggestionsRoute
+  '/api/public/tts': typeof ApiPublicTtsRoute
   '/peka/host/$code': typeof PekaHostCodeRoute
   '/peka/play/$code': typeof PekaPlayCodeRoute
 }
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/play/$code': typeof PlayCodeRoute
   '/setup/$code': typeof SetupCodeRoute
   '/api/public/clue-suggestions': typeof ApiPublicClueSuggestionsRoute
+  '/api/public/tts': typeof ApiPublicTtsRoute
   '/peka/host/$code': typeof PekaHostCodeRoute
   '/peka/play/$code': typeof PekaPlayCodeRoute
 }
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/play/$code': typeof PlayCodeRoute
   '/setup/$code': typeof SetupCodeRoute
   '/api/public/clue-suggestions': typeof ApiPublicClueSuggestionsRoute
+  '/api/public/tts': typeof ApiPublicTtsRoute
   '/peka/host/$code': typeof PekaHostCodeRoute
   '/peka/play/$code': typeof PekaPlayCodeRoute
 }
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/play/$code'
     | '/setup/$code'
     | '/api/public/clue-suggestions'
+    | '/api/public/tts'
     | '/peka/host/$code'
     | '/peka/play/$code'
   fileRoutesByTo: FileRoutesByTo
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/play/$code'
     | '/setup/$code'
     | '/api/public/clue-suggestions'
+    | '/api/public/tts'
     | '/peka/host/$code'
     | '/peka/play/$code'
   id:
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/play/$code'
     | '/setup/$code'
     | '/api/public/clue-suggestions'
+    | '/api/public/tts'
     | '/peka/host/$code'
     | '/peka/play/$code'
   fileRoutesById: FileRoutesById
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   PlayCodeRoute: typeof PlayCodeRoute
   SetupCodeRoute: typeof SetupCodeRoute
   ApiPublicClueSuggestionsRoute: typeof ApiPublicClueSuggestionsRoute
+  ApiPublicTtsRoute: typeof ApiPublicTtsRoute
   PekaHostCodeRoute: typeof PekaHostCodeRoute
   PekaPlayCodeRoute: typeof PekaPlayCodeRoute
 }
@@ -159,6 +172,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicClueSuggestionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/tts': {
+      id: '/api/public/tts'
+      path: '/api/public/tts'
+      fullPath: '/api/public/tts'
+      preLoaderRoute: typeof ApiPublicTtsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/peka/host/$code': {
       id: '/peka/host/$code'
       path: '/peka/host/$code'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlayCodeRoute: PlayCodeRoute,
   SetupCodeRoute: SetupCodeRoute,
   ApiPublicClueSuggestionsRoute: ApiPublicClueSuggestionsRoute,
+  ApiPublicTtsRoute: ApiPublicTtsRoute,
   PekaHostCodeRoute: PekaHostCodeRoute,
   PekaPlayCodeRoute: PekaPlayCodeRoute,
 }

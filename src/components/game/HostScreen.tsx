@@ -11,6 +11,7 @@ import { useRoom } from "@/lib/game/useRoom";
 import { POINTS, errMsg, lastBrake, scoresFor, type Team } from "@/lib/game/types";
 import { playSqueal, unlockAudio } from "@/lib/game/sound";
 import { playerOrigin } from "@/lib/game/publicUrl";
+import { speak, stopSpeech } from "@/lib/game/speech";
 
 type BrakeFx = { key: number; team: Team | undefined; points: number };
 
@@ -62,6 +63,18 @@ export function HostScreen({ code }: { code: string }) {
       setFx({ key: lb.seq, team: teams.find((t) => t.id === lb.team_id), points: lb.points ?? 0 });
     } else seenSeq.current = lb.seq;
   }, [lb.seq, room, teams, lb.team_id, lb.points]);
+  // read each new clue aloud (voice Daniel); stop when paused or leaving the clue
+  const [voice, setVoice] = useState(true);
+  const spokenFor = useRef("");
+  const currentClue = phase === "travel" && trip ? trip.clues[trip.clues.length - 1] : null;
+  useEffect(() => {
+    if (!isHost || !secret || !voice || paused || !currentClue) { stopSpeech(); return; }
+    const key = `${room?.trip_index}:${room?.clue_index}:${currentClue}`;
+    if (spokenFor.current === key) return;
+    spokenFor.current = key;
+    speak(code, secret, currentClue).catch((e) => console.warn("Uppläsning", e));
+  }, [isHost, secret, voice, paused, currentClue, room?.trip_index, room?.clue_index, code]);
+  useEffect(() => () => stopSpeech(), []);
   useEffect(() => { if (!fx) return; const t = setTimeout(() => setFx(null), 3300); return () => clearTimeout(t); }, [fx]);
 
   // clock driver
@@ -276,6 +289,7 @@ export function HostScreen({ code }: { code: string }) {
           {phase === "travel" ? (
             <>
               <Ctl onClick={togglePause}>{paused ? "Fortsätt" : "Pausa"}</Ctl>
+              <Ctl onClick={() => { if (voice) stopSpeech(); else spokenFor.current = ""; setVoice(!voice); }}>{voice ? "Uppläsning på" : "Uppläsning av"}</Ctl>
               <Ctl disabled={waitingForAnswers} onClick={nextStep}>Nästa ledtråd →</Ctl>
               <Ctl disabled={waitingForAnswers} onClick={() => secret && !waitingForAnswers && void call(supabase.rpc("arrive", { p_secret: secret }))}>Visa svaret</Ctl>
               <Ctl onClick={fullscreen}>Helskärm</Ctl>
