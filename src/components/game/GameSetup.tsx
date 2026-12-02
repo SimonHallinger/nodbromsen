@@ -16,7 +16,7 @@ export function GameSetup({ code }: { code: string }) {
   const [clues, setClues] = useState<string[]>(["", "", "", "", ""]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [rounds, setRounds] = useState(5);
-  const [seconds, setSeconds] = useState(20);
+  const [seconds, setSeconds] = useState(12);
   type Round = { city: string; clues: string[]; lat?: number | null; lng?: number | null };
   const [list, setList] = useState<Round[]>([]);
   const [cur, setCur] = useState(0);
@@ -227,7 +227,7 @@ export function GameSetup({ code }: { code: string }) {
           </div>
           <div><label htmlFor="setup-seconds" className="mb-2 block text-sm font-semibold">Sekunder per ledtråd</label>
             <select id="setup-seconds" className="h-11 w-full rounded-lg border border-input bg-card px-3" value={seconds} onChange={(e) => { setSeconds(Number(e.target.value)); setSaved(false); }}>
-              {[20, 30, 45, 60].map((n) => <option key={n} value={n}>{n} sekunder</option>)}
+              {[12, 20, 30, 45, 60].map((n) => <option key={n} value={n}>{n} sekunder</option>)}
             </select>
           </div>
         </section>
