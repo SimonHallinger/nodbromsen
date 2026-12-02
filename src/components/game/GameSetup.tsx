@@ -15,10 +15,12 @@ export function GameSetup({ code }: { code: string }) {
   const [city, setCity] = useState("");
   const [clues, setClues] = useState<string[]>(["", "", "", "", ""]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
-  const [rounds, setRounds] = useState(1);
-  const [seconds, setSeconds] = useState(30);
+  const [rounds, setRounds] = useState(5);
+  const [seconds, setSeconds] = useState(20);
+  type Round = { city: string; clues: string[] };
+  const [list, setList] = useState<Round[]>([]);
+  const [cur, setCur] = useState(0);
   const [home, setHome] = useState("Göteborg");
-  const [pointOn, setPointOn] = useState(true);
   const [places, setPlaces] = useState<string[]>([]);
   const [generating, setGenerating] = useState(false);
   const [received, setReceived] = useState(false);
@@ -44,9 +46,12 @@ export function GameSetup({ code }: { code: string }) {
         void navigate({ to: "/host/$code", params: { code } });
         return;
       }
-      setAllowed(true); setCity(setup.city); setClues(setup.clues); setHome(setup.origin); setPointOn(setup.point_enabled);
-      setRounds(setup.city ? setup.rounds : 1); setSeconds(setup.seconds);
-      attempted.current = setup.city;
+      const loaded: Round[] = [];
+      for (const it of setup.round_list) loaded[it.index] = { city: it.city, clues: it.clues };
+      const first = loaded[0] ?? { city: "", clues: ["", "", "", "", ""] };
+      setAllowed(true); setList(loaded); setCity(first.city); setClues(first.clues); setHome(setup.origin);
+      setRounds(setup.rounds); setSeconds(setup.seconds);
+      attempted.current = first.city;
       setReady(true);
     });
     void supabase.rpc("nb_origin_cities").then(({ data }) => { if (!cancelled && data) setPlaces(data); });
@@ -103,15 +108,25 @@ export function GameSetup({ code }: { code: string }) {
     return () => clearTimeout(timer);
   }, [city, ready, allowed, generating, secret]);
 
+  const allRounds = (): Round[] => Array.from({ length: rounds }, (_, i) =>
+    i === cur ? { city, clues } : list[i] ?? { city: "", clues: ["", "", "", "", ""] });
+  const filled = (x: Round) => x.city.trim().length >= 2 && clueSchema.safeParse(x.clues).success;
+  const switchRound = (i: number) => {
+    if (generating || i === cur) return;
+    const next = allRounds(); setList(next); setCur(i);
+    const t = next[i] ?? { city: "", clues: ["", "", "", "", ""] };
+    setCity(t.city); setClues(t.clues); setSuggestions([]); setError(""); attempted.current = t.city;
+  };
+
   const save = async (open: boolean) => {
     if (!secret) return;
-    const valid = clueSchema.safeParse(clues);
-    if (!valid.success || city.trim().length < 2) { setError("Ange en stad och fyll i alla fem ledtrådar."); return; }
+    const data = allRounds();
+    if (open && !data.some(filled)) { setError("Ange minst en stad med alla fem ledtrådar."); return; }
     setSaving(true); setError("");
-    const where = await supabase.rpc("nb_set_origin", { p_secret: secret, p_name: home.trim(), p_enabled: pointOn });
+    const where = await supabase.rpc("nb_set_origin", { p_secret: secret, p_name: home.trim(), p_enabled: true });
     if (where.error) { setSaving(false); setError(errMsg(where.error)); return; }
-    const { error } = await supabase.rpc("nb_save_setup", {
-      p_secret: secret, p_city: city.trim(), p_clues: valid.data,
+    const { error } = await supabase.rpc("nb_save_setup_rounds", {
+      p_secret: secret, p_rounds_data: data.map((x) => ({ city: x.city.trim(), clues: x.clues.map((c) => c.trim()) })),
       p_rounds: rounds, p_seconds: seconds, p_open: open,
     });
     setSaving(false);
@@ -133,7 +148,7 @@ export function GameSetup({ code }: { code: string }) {
         </header>
         <section className="grid gap-6 border-b border-border py-7 sm:grid-cols-2">
           <div><label htmlFor="setup-rounds" className="mb-2 block text-sm font-semibold">Antal rundor</label>
-            <select id="setup-rounds" className="h-11 w-full rounded-lg border border-input bg-card px-3" value={rounds} onChange={(e) => { setRounds(Number(e.target.value)); setSaved(false); }}>
+            <select id="setup-rounds" className="h-11 w-full rounded-lg border border-input bg-card px-3" value={rounds} onChange={(e) => { const n = Number(e.target.value); if (cur >= n) switchRound(0); setRounds(n); setSaved(false); }}>
               {[1, 3, 5, 8, 12].map((n) => <option key={n} value={n}>{n} {n === 1 ? "runda" : "rundor"}</option>)}
             </select>
           </div>
@@ -149,11 +164,13 @@ export function GameSetup({ code }: { code: string }) {
             <datalist id="setup-origin-list">{places.map((p) => <option key={p} value={p} />)}</datalist>
             <p className="mt-1 text-xs text-muted-foreground">Första pekrundan pekar härifrån, sedan från förra rundans stad.</p>
           </div>
-          <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={pointOn} onChange={(e) => { setPointOn(e.target.checked); setSaved(false); }} className="size-4" />Pekrunda mellan rundorna</label>
         </section>
         <section className="py-7">
-          <label htmlFor="setup-city" className="block text-lg font-semibold">{rounds === 1 ? "Stad" : "Första stad"}</label>
-          {rounds > 1 && <p className="mt-1 text-sm text-muted-foreground">Övriga {rounds - 1} rundor: slumpade städer från frågebanken</p>}
+          {rounds > 1 && <div role="tablist" aria-label="Rundor" className="mb-5 flex flex-wrap gap-2">
+            {allRounds().map((x, i) => <button key={i} role="tab" aria-selected={i === cur} disabled={generating} onClick={() => switchRound(i)} className={`flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm ${i === cur ? "border-accent bg-accent text-accent-foreground" : "border-border bg-card"}`}>Runda {i + 1}{filled(x) && <Check className="size-3.5" />}</button>)}
+          </div>}
+          <label htmlFor="setup-city" className="block text-lg font-semibold">{rounds === 1 ? "Stad" : `Stad för runda ${cur + 1}`}</label>
+          {rounds > 1 && <p className="mt-1 text-sm text-muted-foreground">Rundor du lämnar tomma får en slumpad stad från frågebanken.</p>}
           <input id="setup-city" value={city} maxLength={100} placeholder="Till exempel Göteborg" className="mt-3 h-12 w-full rounded-lg border border-input bg-card px-4 text-lg outline-hidden focus:ring-2 focus:ring-ring" onChange={(e) => { setCity(e.target.value); setSuggestions([]); setSaved(false); setError(""); }} />
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-semibold">Ledtrådar</h2>
@@ -177,7 +194,7 @@ export function GameSetup({ code }: { code: string }) {
         </section>
         <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-6">
           <Button variant="outline" disabled={saving || generating} onClick={() => void save(false)}><Save />{saved ? "Sparat" : "Spara"}</Button>
-          <Button disabled={saving || generating || city.trim().length < 2 || !clueSchema.safeParse(clues).success} onClick={() => void save(true)}>{saving ? <Loader2 className="animate-spin" /> : <ArrowRight />}Öppna väntrummet</Button>
+          <Button disabled={saving || generating || !allRounds().some(filled)} onClick={() => void save(true)}>{saving ? <Loader2 className="animate-spin" /> : <ArrowRight />}Öppna väntrummet</Button>
         </footer>
       </div>
     </main>

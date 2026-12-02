@@ -338,6 +338,7 @@ export type Database = {
           id: number
           lat: number | null
           lng: number | null
+          setup_index: number
           setup_room_id: string | null
         }
         ComputedFields: never
@@ -348,6 +349,7 @@ export type Database = {
           id?: number
           lat?: number | null
           lng?: number | null
+          setup_index?: number
           setup_room_id?: string | null
         }
         Update: {
@@ -357,6 +359,7 @@ export type Database = {
           id?: number
           lat?: number | null
           lng?: number | null
+          setup_index?: number
           setup_room_id?: string | null
         }
         Relationships: [
@@ -682,6 +685,16 @@ export type Database = {
           p_clues: string[]
           p_open?: boolean
           p_rounds: number
+          p_seconds: number
+          p_secret: string
+        }
+        Returns: undefined
+      }
+      nb_save_setup_rounds: {
+        Args: {
+          p_open?: boolean
+          p_rounds: number
+          p_rounds_data: Json
           p_seconds: number
           p_secret: string
         }

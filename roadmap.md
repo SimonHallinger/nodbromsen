@@ -18,3 +18,6 @@
 - [x] Nytt läge: Peka på staden (glob, kompass, poäng)
 - [x] Koppla stadsfilens 15 städer och 75 ledtrådar till frågesporten (följdfrågor visas inte i nuvarande spelläge).
 - [ ] Uppläsning av varje ledtråd med ElevenLabs (väntar på att ElevenLabs slås på för arbetsytan).
+- [x] Stad och ledtrådar per runda i setup
+- [x] Standard 5 rundor / 20 s
+- [x] Pekrunda alltid på
