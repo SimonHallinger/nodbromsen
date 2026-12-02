@@ -9,7 +9,7 @@ import { QuizPointStage } from "@/components/game/QuizPointStage";
 import { Button } from "@/components/ui/button";
 import { hasPendingAnswers } from "@/lib/game/progression";
 import { useRoom } from "@/lib/game/useRoom";
-import { POINTS, errMsg, lastBrake, scoresFor, type Team } from "@/lib/game/types";
+import { MAX_TEAMS, POINTS, errMsg, lastBrake, scoresFor, type Team } from "@/lib/game/types";
 import { unlockAudio } from "@/lib/game/sound";
 import { playerOrigin } from "@/lib/game/publicUrl";
 import { speak, stopSpeech } from "@/lib/game/speech";
@@ -344,10 +344,10 @@ function Lobby(props: {
         <p className="font-mono text-[5cqw] font-black leading-none tracking-[0.2em] text-accent">{props.code}</p>
       </div>
       <div className="flex min-h-0 flex-col gap-[1.4cqw]">
-        <div className="glass min-h-0 flex-1 overflow-hidden rounded-[2cqw] p-[2cqw]">
-          <h2 className="text-[2.2cqw] font-black">Lag <span className="text-muted-foreground">({props.teams.length}/12)</span></h2>
+        <div className="glass flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2cqw] p-[2cqw]">
+          <h2 className="text-[2.2cqw] font-black">Lag <span className="text-muted-foreground">({props.teams.length}/{MAX_TEAMS})</span></h2>
           {props.teams.length === 0 && <p className="mt-[1cqw] text-[1.4cqw] text-muted-foreground">Väntar på lag…</p>}
-          <ul className="mt-[1cqw] grid grid-cols-2 gap-[0.6cqw]">
+          <ul className="mt-[1cqw] grid min-h-0 flex-1 grid-cols-2 content-start gap-[0.6cqw] overflow-y-auto pr-[0.4cqw]">
             {props.teams.map((t) => (
               <li key={t.id} className="group flex items-center gap-[0.8cqw] rounded-[0.8cqw] bg-foreground/5 px-[1cqw] py-[0.6cqw] text-[1.5cqw] font-bold animate-rise">
                 <span className="size-[1cqw] shrink-0 rounded-full" style={{ background: t.color }} />

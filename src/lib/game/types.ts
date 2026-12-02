@@ -7,6 +7,8 @@ export type Phase = "lobby" | "travel" | "arrival" | "point" | "point_reveal" | 
 export type Trip = { trip_index: number; clues: string[]; destination: string | null };
 export type LastBrake = { seq: number; team_id?: string; points?: number };
 export const POINTS = [10, 8, 6, 4, 2] as const;
+/** Max teams per room. Mirrors the cap in the join_room / pt_join RPCs – change both together. */
+export const MAX_TEAMS = 30;
 
 export function lastBrake(r: Room | null): LastBrake {
   const lb = (r?.last_brake ?? {}) as Record<string, unknown>;
