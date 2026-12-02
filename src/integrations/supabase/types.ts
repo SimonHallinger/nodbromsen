@@ -336,6 +336,8 @@ export type Database = {
           clues: string[]
           destination: string
           id: number
+          lat: number | null
+          lng: number | null
           setup_room_id: string | null
         }
         ComputedFields: never
@@ -344,6 +346,8 @@ export type Database = {
           clues: string[]
           destination: string
           id?: number
+          lat?: number | null
+          lng?: number | null
           setup_room_id?: string | null
         }
         Update: {
@@ -351,6 +355,8 @@ export type Database = {
           clues?: string[]
           destination?: string
           id?: number
+          lat?: number | null
+          lng?: number | null
           setup_room_id?: string | null
         }
         Relationships: [
@@ -359,6 +365,79 @@ export type Database = {
             columns: ["setup_room_id"]
             isOneToOne: false
             referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_point_guesses: {
+        Row: {
+          created_at: string
+          error_deg: number | null
+          heading: number | null
+          id: string
+          points: number | null
+          room_id: string
+          team_id: string
+          trip_index: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          error_deg?: number | null
+          heading?: number | null
+          id?: string
+          points?: number | null
+          room_id: string
+          team_id: string
+          trip_index: number
+        }
+        Update: {
+          created_at?: string
+          error_deg?: number | null
+          heading?: number | null
+          id?: string
+          points?: number | null
+          room_id?: string
+          team_id?: string
+          trip_index?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_point_guesses_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_point_guesses_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_point_raw: {
+        Row: {
+          guess_id: string
+          heading: number
+        }
+        ComputedFields: never
+        Insert: {
+          guess_id: string
+          heading: number
+        }
+        Update: {
+          guess_id?: string
+          heading?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_point_raw_guess_id_fkey"
+            columns: ["guess_id"]
+            isOneToOne: true
+            referencedRelation: "quiz_point_guesses"
             referencedColumns: ["id"]
           },
         ]
@@ -397,8 +476,19 @@ export type Database = {
           id: string
           joins_open: boolean
           last_brake: NonNullable<Json>
+          origin_lat: number
+          origin_lng: number
+          origin_name: string
           paused_remaining_ms: number | null
           phase: string
+          point_enabled: boolean
+          point_ends_at: string | null
+          point_from_lat: number | null
+          point_from_lng: number | null
+          point_from_name: string | null
+          point_to_lat: number | null
+          point_to_lng: number | null
+          point_to_name: string | null
           trip_count: number
           trip_index: number
           trip_order: number[]
@@ -413,8 +503,19 @@ export type Database = {
           id?: string
           joins_open?: boolean
           last_brake?: NonNullable<Json>
+          origin_lat?: number
+          origin_lng?: number
+          origin_name?: string
           paused_remaining_ms?: number | null
           phase?: string
+          point_enabled?: boolean
+          point_ends_at?: string | null
+          point_from_lat?: number | null
+          point_from_lng?: number | null
+          point_from_name?: string | null
+          point_to_lat?: number | null
+          point_to_lng?: number | null
+          point_to_name?: string | null
           trip_count?: number
           trip_index?: number
           trip_order?: number[]
@@ -428,8 +529,19 @@ export type Database = {
           id?: string
           joins_open?: boolean
           last_brake?: NonNullable<Json>
+          origin_lat?: number
+          origin_lng?: number
+          origin_name?: string
           paused_remaining_ms?: number | null
           phase?: string
+          point_enabled?: boolean
+          point_ends_at?: string | null
+          point_from_lat?: number | null
+          point_from_lng?: number | null
+          point_from_name?: string | null
+          point_to_lat?: number | null
+          point_to_lng?: number | null
+          point_to_name?: string | null
           trip_count?: number
           trip_index?: number
           trip_order?: number[]
@@ -528,8 +640,19 @@ export type Database = {
           id: string
           joins_open: boolean
           last_brake: NonNullable<Json>
+          origin_lat: number
+          origin_lng: number
+          origin_name: string
           paused_remaining_ms: number | null
           phase: string
+          point_enabled: boolean
+          point_ends_at: string | null
+          point_from_lat: number | null
+          point_from_lng: number | null
+          point_from_name: string | null
+          point_to_lat: number | null
+          point_to_lng: number | null
+          point_to_name: string | null
           trip_count: number
           trip_index: number
           trip_order: number[]
@@ -546,6 +669,13 @@ export type Database = {
         Returns: boolean
       }
       nb_norm: { Args: { t: string }; Returns: string }
+      nb_origin_cities: { Args: Record<PropertyKey, never>; Returns: string[] }
+      nb_point_guess: {
+        Args: { p_heading: number; p_token: string }
+        Returns: undefined
+      }
+      nb_point_reveal: { Args: { p_secret: string }; Returns: undefined }
+      nb_point_start: { Args: { p_secret: string }; Returns: undefined }
       nb_save_setup: {
         Args: {
           p_city: string
@@ -556,6 +686,10 @@ export type Database = {
           p_secret: string
         }
         Returns: undefined
+      }
+      nb_set_origin: {
+        Args: { p_enabled: boolean; p_name: string; p_secret: string }
+        Returns: Json
       }
       new_game: { Args: { p_secret: string }; Returns: undefined }
       next_clue: {

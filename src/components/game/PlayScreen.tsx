@@ -5,9 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { useRoom } from "@/lib/game/useRoom";
 import { POINTS, errMsg, scoresFor, type Team } from "@/lib/game/types";
 import { canJoinGame } from "@/lib/game/setup";
+import { QuizPointPlay } from "@/components/game/QuizPointPlay";
 
 export function PlayScreen({ code }: { code: string }) {
-  const { room, teams, brakes, trip, answers, missing } = useRoom(code);
+  const { room, teams, brakes, trip, answers, missing, pointGuesses } = useRoom(code);
   const storageKey = `nb_team_${code}`;
   const [token, setToken] = useState<string | null>(null);
   const [teamId, setTeamId] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export function PlayScreen({ code }: { code: string }) {
     }
   }, [me, teamId, teams, storageKey]);
 
-  const scores = useMemo(() => scoresFor(teams, brakes), [teams, brakes]);
+  const scores = useMemo(() => scoresFor(teams, brakes, pointGuesses), [teams, brakes, pointGuesses]);
   const myScore = scores.find((s) => s.team.id === teamId)?.score ?? 0;
 
   if (missing) return <Shell><Notice title="Rummet finns inte" body={`Koden ${code} hittades inte. Kontrollera koden på storskärmen.`} action={<Link to="/" className="underline">Till start</Link>} /></Shell>;
@@ -128,6 +129,10 @@ export function PlayScreen({ code }: { code: string }) {
             )}
           </div>
         </div>
+      )}
+
+      {(room.phase === "point" || room.phase === "point_reveal") && (
+        <QuizPointPlay room={room} token={token} now={now} guess={pointGuesses.find((g) => g.team_id === me.id && g.trip_index === room.trip_index)} />
       )}
 
       {(room.phase === "scores" || room.phase === "final") && (

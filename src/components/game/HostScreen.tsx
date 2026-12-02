@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { TrainVideoBackdrop } from "@/components/train/TrainVideoBackdrop";
+import { QuizPointStage } from "@/components/game/QuizPointStage";
 import { Button } from "@/components/ui/button";
 import { hasPendingAnswers } from "@/lib/game/progression";
 import { useRoom } from "@/lib/game/useRoom";
@@ -15,7 +16,7 @@ type BrakeFx = { key: number; team: Team | undefined; points: number };
 
 export function HostScreen({ code }: { code: string }) {
   const navigate = useNavigate();
-  const { room, teams, brakes, trip, answers, missing } = useRoom(code);
+  const { room, teams, brakes, trip, answers, missing, pointGuesses } = useRoom(code);
   const [secret, setSecret] = useState<string | null>(null);
   const [isHost, setIsHost] = useState<boolean | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -47,7 +48,7 @@ export function HostScreen({ code }: { code: string }) {
   const phase = room?.phase ?? "lobby";
   const paused = room?.paused_remaining_ms != null;
   const tripBrakes = useMemo(() => brakes.filter((b) => b.trip_index === room?.trip_index), [brakes, room?.trip_index]);
-  const scores = useMemo(() => scoresFor(teams, brakes), [teams, brakes]);
+  const scores = useMemo(() => scoresFor(teams, brakes, pointGuesses), [teams, brakes, pointGuesses]);
   const waitingForAnswers = hasPendingAnswers(brakes, room?.trip_index ?? 0);
 
   // brake effect
@@ -83,12 +84,27 @@ export function HostScreen({ code }: { code: string }) {
     return () => clearTimeout(t);
   }, [allAnswered, secret, paused, call]);
 
+  // pointing round: reveal when time is up or every team has locked
+  const pointLocked = phase === "point" && teams.length > 0 && teams.every((t) => pointGuesses.some((g) => g.team_id === t.id && g.trip_index === room?.trip_index));
+  const pointFired = useRef("");
+  useEffect(() => {
+    if (!isHost || !secret || !room || room.phase !== "point" || !room.point_ends_at) return;
+    const key = `${room.trip_index}:${room.point_ends_at}`;
+    if (pointFired.current === key) return;
+    if (pointLocked || now >= new Date(room.point_ends_at).getTime() + 800) {
+      pointFired.current = key;
+      setTimeout(() => void call(supabase.rpc("nb_point_reveal", { p_secret: secret })), pointLocked ? 1200 : 0);
+    }
+  }, [now, isHost, secret, room, pointLocked, call]);
+
   const nextStep = useCallback(() => {
     if (!secret || !room) return;
     unlockAudio();
     if (room.phase === "lobby") { if (teams.length) void call(supabase.rpc("start_game", { p_secret: secret })); }
     else if (room.phase === "travel" && !waitingForAnswers) void call(supabase.rpc("next_clue", { p_secret: secret, p_from: room.clue_index }));
-    else if (room.phase === "arrival") void call(supabase.rpc("show_scores", { p_secret: secret }));
+    else if (room.phase === "arrival") void call(supabase.rpc("nb_point_start", { p_secret: secret }));
+    else if (room.phase === "point") void call(supabase.rpc("nb_point_reveal", { p_secret: secret }));
+    else if (room.phase === "point_reveal") void call(supabase.rpc("show_scores", { p_secret: secret }));
     else if (room.phase === "scores") void call(supabase.rpc("next_trip", { p_secret: secret }));
     else if (room.phase === "final") void call(supabase.rpc("new_game", { p_secret: secret }));
   }, [secret, room, teams.length, call, waitingForAnswers]);
@@ -186,6 +202,8 @@ export function HostScreen({ code }: { code: string }) {
             </div>
           )}
 
+          {(phase === "point" || phase === "point_reveal") && <QuizPointStage room={room} teams={teams} guesses={pointGuesses} now={now} />}
+
           {phase === "arrival" && trip && (
             <div className="absolute inset-x-[14cqw] top-[7cqw] animate-rise">
               <div className="glass rounded-[2cqw] p-[2.4cqw]">
@@ -265,7 +283,7 @@ export function HostScreen({ code }: { code: string }) {
           ) : (
             <>
               <button onClick={nextStep} className="rounded-full bg-primary px-[2cqw] py-[0.7cqw] text-[1.2cqw] font-extrabold text-primary-foreground">
-                {phase === "arrival" ? "Poängställning →" : phase === "scores" ? "Nästa runda →" : "Nytt spel"}
+                {phase === "arrival" ? (room.point_enabled ? "Pekrunda →" : "Poängställning →") : phase === "point" ? "Visa riktningen" : phase === "point_reveal" ? "Poängställning →" : phase === "scores" ? "Nästa runda →" : "Nytt spel"}
               </button>
               <Ctl onClick={fullscreen}>Helskärm</Ctl>
             </>

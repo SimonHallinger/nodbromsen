@@ -17,6 +17,9 @@ export function GameSetup({ code }: { code: string }) {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [rounds, setRounds] = useState(1);
   const [seconds, setSeconds] = useState(30);
+  const [home, setHome] = useState("Göteborg");
+  const [pointOn, setPointOn] = useState(true);
+  const [places, setPlaces] = useState<string[]>([]);
   const [generating, setGenerating] = useState(false);
   const [received, setReceived] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -41,11 +44,12 @@ export function GameSetup({ code }: { code: string }) {
         void navigate({ to: "/host/$code", params: { code } });
         return;
       }
-      setAllowed(true); setCity(setup.city); setClues(setup.clues);
+      setAllowed(true); setCity(setup.city); setClues(setup.clues); setHome(setup.origin); setPointOn(setup.point_enabled);
       setRounds(setup.city ? setup.rounds : 1); setSeconds(setup.seconds);
       attempted.current = setup.city;
       setReady(true);
     });
+    void supabase.rpc("nb_origin_cities").then(({ data }) => { if (!cancelled && data) setPlaces(data); });
     return () => { cancelled = true; };
   }, [code, navigate]);
 
@@ -104,6 +108,8 @@ export function GameSetup({ code }: { code: string }) {
     const valid = clueSchema.safeParse(clues);
     if (!valid.success || city.trim().length < 2) { setError("Ange en stad och fyll i alla fem ledtrådar."); return; }
     setSaving(true); setError("");
+    const where = await supabase.rpc("nb_set_origin", { p_secret: secret, p_name: home.trim(), p_enabled: pointOn });
+    if (where.error) { setSaving(false); setError(errMsg(where.error)); return; }
     const { error } = await supabase.rpc("nb_save_setup", {
       p_secret: secret, p_city: city.trim(), p_clues: valid.data,
       p_rounds: rounds, p_seconds: seconds, p_open: open,
@@ -136,6 +142,14 @@ export function GameSetup({ code }: { code: string }) {
               {[20, 30, 45, 60].map((n) => <option key={n} value={n}>{n} sekunder</option>)}
             </select>
           </div>
+        </section>
+        <section className="grid gap-4 border-b border-border py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+          <div className="min-w-0"><label htmlFor="setup-origin" className="mb-2 block text-sm font-semibold">Var är ni?</label>
+            <input id="setup-origin" list="setup-origin-list" value={home} maxLength={60} className="h-11 w-full rounded-lg border border-input bg-card px-3" onChange={(e) => { setHome(e.target.value); setSaved(false); }} />
+            <datalist id="setup-origin-list">{places.map((p) => <option key={p} value={p} />)}</datalist>
+            <p className="mt-1 text-xs text-muted-foreground">Första pekrundan pekar härifrån, sedan från förra rundans stad.</p>
+          </div>
+          <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={pointOn} onChange={(e) => { setPointOn(e.target.checked); setSaved(false); }} className="size-4" />Pekrunda mellan rundorna</label>
         </section>
         <section className="py-7">
           <label htmlFor="setup-city" className="block text-lg font-semibold">{rounds === 1 ? "Stad" : "Första stad"}</label>

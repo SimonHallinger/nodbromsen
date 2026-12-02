@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import type { Brake, Room, Team, Trip } from "./types";
+import type { Brake, QuizPointGuess, Room, Team, Trip } from "./types";
 
 export function useRoom(code: string) {
   const [room, setRoom] = useState<Room | null>(null);
   const [teams, setTeams] = useState<Team[]>([]);
   const [brakes, setBrakes] = useState<Brake[]>([]);
   const [missing, setMissing] = useState(false);
+  const [pointGuesses, setPointGuesses] = useState<QuizPointGuess[]>([]);
   const [trip, setTrip] = useState<Trip | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const upper = code.toUpperCase();
@@ -20,6 +21,11 @@ export function useRoom(code: string) {
     if (data) setBrakes(data);
   }, []);
 
+  const loadPoints = useCallback(async (roomId: string) => {
+    const { data } = await supabase.from("quiz_point_guesses").select("*").eq("room_id", roomId);
+    if (data) setPointGuesses(data);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     let channel: ReturnType<typeof supabase.channel> | null = null;
@@ -30,6 +36,7 @@ export function useRoom(code: string) {
       setRoom(data);
       void loadTeams(data.id);
       void loadBrakes(data.id);
+      void loadPoints(data.id);
       const id = data.id;
       channel = supabase
         .channel(`room-${id}-${Math.random().toString(36).slice(2)}`)
@@ -41,12 +48,15 @@ export function useRoom(code: string) {
         .on("postgres_changes", { event: "*", schema: "public", table: "brakes", filter: `room_id=eq.${id}` },
           () => void loadBrakes(id))
         .on("postgres_changes", { event: "DELETE", schema: "public", table: "brakes" }, () => void loadBrakes(id))
+        .on("postgres_changes", { event: "*", schema: "public", table: "quiz_point_guesses", filter: `room_id=eq.${id}` },
+          () => void loadPoints(id))
+        .on("postgres_changes", { event: "DELETE", schema: "public", table: "quiz_point_guesses" }, () => void loadPoints(id))
         .subscribe((status) => {
-          if (status === "SUBSCRIBED") { void loadTeams(id); void loadBrakes(id); }
+          if (status === "SUBSCRIBED") { void loadTeams(id); void loadBrakes(id); void loadPoints(id); }
         });
     })();
     return () => { cancelled = true; if (channel) void supabase.removeChannel(channel); };
-  }, [upper, loadTeams, loadBrakes]);
+  }, [upper, loadTeams, loadBrakes, loadPoints]);
 
   const phase = room?.phase;
   const tripIdx = room?.trip_index;
@@ -59,7 +69,7 @@ export function useRoom(code: string) {
   }, [upper, phase, tripIdx, clueIdx]);
 
   useEffect(() => {
-    if (phase !== "arrival" && phase !== "scores" && phase !== "final") { setAnswers({}); return; }
+    if (phase === "lobby" || phase === "travel" || !phase) { setAnswers({}); return; }
     let c = false;
     void supabase.rpc("get_answers", { p_code: upper }).then(({ data }) => {
       if (c || !data) return;
@@ -68,5 +78,5 @@ export function useRoom(code: string) {
     return () => { c = true; };
   }, [upper, phase, tripIdx, brakes.length]);
 
-  return { room, teams, brakes, trip, answers, missing };
+  return { room, teams, brakes, trip, answers, missing, pointGuesses };
 }

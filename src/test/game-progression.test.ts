@@ -11,3 +11,13 @@ describe("locked answers hold progression", () => {
     expect(hasPendingAnswers([{ trip_index: 0, answered: false }], 1)).toBe(false);
   });
 });
+import { scoresFor, type Team } from "@/lib/game/types";
+describe("pointing rounds add to the quiz score", () => {
+  const team = { id: "a", name: "A", color: "#fff", created_at: "2026-01-01", room_id: "r" } as Team;
+  it("adds pointing points to correct answers", () => {
+    expect(scoresFor([team], [{ team_id: "a", correct: true, points: 8 }], [{ team_id: "a", points: 7 }])[0]?.score).toBe(15);
+  });
+  it("ignores unrevealed pointing guesses and wrong answers", () => {
+    expect(scoresFor([team], [{ team_id: "a", correct: false, points: 8 }], [{ team_id: "a", points: null }])[0]?.score).toBe(0);
+  });
+});

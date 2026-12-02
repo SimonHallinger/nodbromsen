@@ -3,7 +3,9 @@
 - [x] Peka på staden: kedjeresa med dynamisk startpunkt och korrekt rättning.
 - [x] Peka på staden: mobilradar, haptik, låsljud, riktningsfeedback och bullseye inom 5°.
 - [x] Peka på staden: kameraflygning och faktaruta i både 3D och reservgloben; verifiera hela rundflödet.
-- [ ] Tågresa längs riktig sträcka på storskärmen: skyddad ruttcache, satellitkarta och avslöjande. Blockerat: Google Maps måste anslutas av arbetsyteadministratör; publik Mapbox-token saknas.
+- [ ] Kartresa längs riktig sträcka mot rundans stad. Blockerat: Google Maps måste anslutas av en arbetsyteadministratör.
+- [x] Startplats i setup ("Var är ni?").
+- [x] Pekrunda mellan frågesportens rundor: från startplatsen, sedan från förra staden; poäng läggs till.
 - [x] Vänta på alla låsta svar innan nästa ledtråd eller facit visas.
 - [x] Ge AI-ledtrådar utan poängrubriker.
 - [x] Lägg till en verklig tågvideofilm bakom frågesporten.
@@ -15,3 +17,4 @@
 - [x] Mobilsidan /play/:code (gå med, nödbroms-handtag, svar, biljett, resultat, placering, återanslutning)
 - [x] Nytt läge: Peka på staden (glob, kompass, poäng)
 - [x] Koppla stadsfilens 15 städer och 75 ledtrådar till frågesporten (följdfrågor visas inte i nuvarande spelläge).
+- [ ] Uppläsning av varje ledtråd med ElevenLabs (väntar på att ElevenLabs slås på för arbetsytan).

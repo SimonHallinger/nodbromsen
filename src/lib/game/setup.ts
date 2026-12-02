@@ -17,6 +17,8 @@ export const setupSchema = z.object({
   seconds: z.number(),
   city: z.string(),
   clues: z.array(z.string()).length(5),
+  origin: z.string().default("Göteborg"),
+  point_enabled: z.boolean().default(true),
 });
 
 export function canJoinGame(room: { joins_open: boolean }) {
