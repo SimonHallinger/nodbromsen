@@ -33,3 +33,4 @@ Google Maps (satellitbild, svagt lutad vy) i stället för Google Earth-liknande
 ## Optionella idéer
 - Google Earth-liknande 3D (fotorealistiska 3D-tiles via `Map3DElement`) med flygning in i staden; kräver att värdens dator klarar 3D.
 - Riktig tågrutt från Routes API (kräver serverhämtning och cache).
+- Street View-promenad mot centrum (`StreetViewPanorama`, hoppar mellan bilder längs vägen). Avråds som standard: skyltar och butiksnamn avslöjar staden direkt, rörelsen blir hackig och täckningen saknas i många länder. Kan funka som kort klipp vid facit.
