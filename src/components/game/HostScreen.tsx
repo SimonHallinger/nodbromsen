@@ -71,7 +71,8 @@ export function HostScreen({ code }: { code: string }) {
     const key = `${room?.trip_index}:${room?.clue_index}:${currentClue}`;
     if (spokenFor.current === key) return;
     spokenFor.current = key;
-    speak(code, secret, currentClue).catch((e) => console.warn("Uppläsning", e));
+    const pts = POINTS[room?.clue_index ?? 0];
+    speak(code, secret, pts ? `${pts} poäng: ${currentClue}` : currentClue).catch((e) => console.warn("Uppläsning", e));
   }, [isHost, secret, voice, paused, currentClue, room?.trip_index, room?.clue_index, code]);
   useEffect(() => () => stopSpeech(), []);
   useEffect(() => { if (!fx) return; const t = setTimeout(() => setFx(null), 3300); return () => clearTimeout(t); }, [fx]);
