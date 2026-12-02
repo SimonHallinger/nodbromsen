@@ -479,6 +479,7 @@ export type Database = {
           id: string
           joins_open: boolean
           last_brake: NonNullable<Json>
+          origin_known: boolean
           origin_lat: number
           origin_lng: number
           origin_name: string
@@ -506,6 +507,7 @@ export type Database = {
           id?: string
           joins_open?: boolean
           last_brake?: NonNullable<Json>
+          origin_known?: boolean
           origin_lat?: number
           origin_lng?: number
           origin_name?: string
@@ -532,6 +534,7 @@ export type Database = {
           id?: string
           joins_open?: boolean
           last_brake?: NonNullable<Json>
+          origin_known?: boolean
           origin_lat?: number
           origin_lng?: number
           origin_name?: string
@@ -631,6 +634,10 @@ export type Database = {
       get_trip: { Args: { p_code: string }; Returns: Json }
       join_room: { Args: { p_code: string; p_name: string }; Returns: Json }
       my_team: { Args: { p_token: string }; Returns: Json }
+      nb_bank_rounds: {
+        Args: { p_count: number; p_exclude?: string[]; p_secret: string }
+        Returns: Json
+      }
       nb_get_setup: { Args: { p_secret: string }; Returns: Json }
       nb_host_room: {
         Args: { p_secret: string }
@@ -643,6 +650,7 @@ export type Database = {
           id: string
           joins_open: boolean
           last_brake: NonNullable<Json>
+          origin_known: boolean
           origin_lat: number
           origin_lng: number
           origin_name: string

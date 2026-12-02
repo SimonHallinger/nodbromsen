@@ -19,7 +19,7 @@ export const setupSchema = z.object({
   clues: z.array(z.string()).length(5),
   origin: z.string().default("Göteborg"),
   point_enabled: z.boolean().default(true),
-  round_list: z.array(z.object({ index: z.number(), city: z.string(), clues: z.array(z.string()).length(5) })).default([]),
+  round_list: z.array(z.object({ index: z.number(), city: z.string(), clues: z.array(z.string()).length(5), lat: z.number().nullable().optional(), lng: z.number().nullable().optional() })).default([]),
 });
 
 export function canJoinGame(room: { joins_open: boolean }) {

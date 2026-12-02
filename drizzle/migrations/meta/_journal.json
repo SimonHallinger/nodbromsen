@@ -57,6 +57,34 @@
       "when": 1796227108733,
       "tag": "0007_setup_city_per_round",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796227721142,
+      "tag": "0008_free_origin_and_ai_coords",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796227759352,
+      "tag": "0009_setup_bank_rounds",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796227948687,
+      "tag": "0010_origin_known_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796228013593,
+      "tag": "0011_fix_bank_rounds",
+      "breakpoints": true
     }
   ]
 }

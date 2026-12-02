@@ -22,3 +22,4 @@
 - [x] Standard 5 rundor / 20 s
 - [x] Pekrunda alltid på
 - [x] AI fyller i städer och ledtrådar för alla rundor
+- [x] Färdig stadsbank som slumpas i setup

@@ -344,6 +344,539 @@
           "answer": "Central Park"
         }
       ]
+    },
+    {
+      "destination": "Edinburgh",
+      "accept": [],
+      "clues": [
+        "Här föddes författaren som lät en respektabel doktor få ett högst tvivelaktigt alter ego. Resmålet har alltså litterära skäl att visa två ansikten.",
+        "Här hör David Hume till upplysningens ljushuvuden, även om han gärna sådde tvivel. Stadens gamla och nya delar samsas på världsarvslistan.",
+        "En kunglig stol står här utan vare sig ben eller ryggstöd. Arthur’s Seat är i stället en höjd som vittnar om områdets vulkaniska förflutna.",
+        "I augusti blir stadens utkanter bildligt talat centrum: Fringe fyller scenerna med teater och komik. Nedanför slottet håller en militärmusikfest takten.",
+        "Vi söker Skottlands huvudstad. Längs Royal Mile går vägen från slottet på klippan till palatset Holyroodhouse."
+      ],
+      "lat": 55.9533,
+      "lng": -3.1883
+    },
+    {
+      "destination": "Kraków",
+      "accept": [],
+      "clues": [
+        "Här levde en poet som fann det stora i det obetydliga. Wisława Szymborskas förundran räckte ända till Nobelpriset.",
+        "Gatans brödringar är vridna, inte raka; beställ en obwarzanek. Strax utanför staden väntar en underjordisk värld där till och med kapellen är av salt.",
+        "I Kazimierz bär kvarteren på judisk historia. På andra sidan floden blev en emaljfabrik en del av berättelsen om Oskar Schindler.",
+        "Vid Wawels fot får sagans drake fortfarande spruta eld. Ovanför vakar ett slott där polska kungar en gång höll hov.",
+        "Vi följer Wisła till Polens gamla kungliga huvudstad. På det stora marknadstorget står Tyghallen, och från Mariakyrkans torn hörs en trumpetsignal som slutar tvärt."
+      ],
+      "lat": 50.0647,
+      "lng": 19.945
+    },
+    {
+      "destination": "Granada",
+      "accept": [],
+      "clues": [
+        "Här kan väggarna mer än att lyssna: de reciterar. Ibn Zamraks poesi har fått en ovanligt hållbar bostad i palatsets utsmyckningar.",
+        "I trakten föddes Federico García Lorca, som gav världens scener både blodiga bröllop och ett hus där Bernarda Alba bestämmer.",
+        "År 1492 lämnade Boabdil över makten till Isabella och Ferdinand. Här föll den sista muslimska staten på Iberiska halvön.",
+        "Vi söker oss till Andalusien, med Sierra Nevadas höjder i närheten. I stadsdelen Albaicín slingrar gränderna fram mellan vitkalkade hus.",
+        "Ovanför staden tronar Alhambra med sina palats och Lejongården. Stadens spanska namn betyder också granatäpple."
+      ],
+      "lat": 37.1773,
+      "lng": -3.5986
+    },
+    {
+      "destination": "Bergen",
+      "accept": [],
+      "clues": [
+        "Långt innan han lät ett dockhem skaka om världen lärde sig Henrik Ibsen teaterhantverket här. Vägen till de stora dramerna gick alltså över en mindre scen.",
+        "Här har bergakungens musikaliske upphovsman sin egen trollkulle. Edvard Griegs hem Troldhaugen låter fortfarande tonerna möta landskapet.",
+        "Torkad fisk blev hårdvaluta när Hansans köpmän satte sin prägel på hamnen. Deras gamla handelsgårdar står kvar som färgstarka minnen av en saltstänkt storhetstid.",
+        "Sju berg brukar räknas som stadens väktare, men de håller inte regnet borta. Vi befinner oss på Norges västkust, där fjordarna skär djupt in i landet.",
+        "Bryggens trähus finns på världsarvslistan, och Fløibanen tar dig upp till utsikten. Norges näst största stad är vårt resmål."
+      ],
+      "lat": 60.3913,
+      "lng": 5.3221
+    },
+    {
+      "destination": "Kyoto",
+      "accept": [],
+      "clues": [
+        "Här kan tanken vandra längs en kanal. En körsbärskantad promenadväg bär namn efter filosofen Nishida, som brukade gå där.",
+        "Långt innan en rörmokare började hoppa mellan spelvärldar tillverkade hans framtida arbetsgivare handmålade spelkort här. Företaget heter Nintendo.",
+        "Här bildar tusentals röda toriiportar gångar uppför ett berg. Vid helgedomen Fushimi Inari håller stenrävar vakt åt risets gudom.",
+        "Kejsarhovet hade sitt hem här i mer än tusen år, innan det flyttade österut 1868. Floden Kamo rinner fortfarande genom den gamla maktens stad.",
+        "Vi söker Japans gamla huvudstad, där Gions geishakultur möter tempel och tehus. Den gyllene paviljongen Kinkaku-ji speglar sig här i sin damm."
+      ],
+      "lat": 35.0116,
+      "lng": 135.7681
+    },
+    {
+      "destination": "Hanoi",
+      "accept": [],
+      "clues": [
+        "Vi söker en stad som en gång bar en uppstigande drake i sitt namn. Här har kejsarmaktens gamla murar fått världsarvsstatus.",
+        "Operahuset har hämtat inspiration från Paris, men föreställningen utanför är långt ifrån fransk. Kolonialtidens fasader möter ett myller av motorcyklar.",
+        "Här behöver dockspelarna inte hålla sig torra om fötterna. Vattendockteatern låter berättelser från risodlingarnas värld flyta upp på scenen.",
+        "Mitt i staden ligger sjön där en kejsare enligt legenden återlämnade sitt svärd till en gyllene sköldpadda. En annan sorts vördnad möter besökaren vid Ho Chi Minhs mausoleum.",
+        "Vi har nått Vietnams huvudstad vid Röda floden. Söderut ligger den större staden som förr hette Saigon, men landets politiska centrum finns här."
+      ],
+      "lat": 21.0285,
+      "lng": 105.8542
+    },
+    {
+      "destination": "Calcutta",
+      "accept": [],
+      "clues": [
+        "Här föddes en poet vars ord fick två nationer att sjunga. Nobelpriset gjorde Rabindranath Tagores röst hörd långt bortom Bengalen.",
+        "En son av staden lät en liten pojkes väg bli stor filmkonst. Satyajit Rays debut öppnade världens ögon för indisk film utanför sångnumrens strålkastarljus.",
+        "Här satt det brittiska Indien vid maktens skrivbord fram till 1911. Sedan flyttade huvudstaden, men de koloniala fasaderna blev kvar.",
+        "Över Hooghly spänner Howrahbron sina stålnervtrådar. På andra sidan väntar en järnvägsstation som delar brons namn.",
+        "Vi når Västbengalens huvudstad i östra Indien. Här grundade Moder Teresa sin orden och arbetade bland stadens fattiga."
+      ],
+      "lat": 22.5726,
+      "lng": 88.3639
+    },
+    {
+      "destination": "Amman",
+      "accept": [],
+      "clues": [
+        "Broderlig kärlek förenar oss med en amerikansk namne, men släktskapet finns i historieboken. Under antiken hette vårt resmål Philadelphia.",
+        "Här finns räls som minner om en pilgrimsfärd på ånga. Staden var en station längs den historiska järnvägen mellan Damaskus och Medina.",
+        "På citadellets höjd samsas spåren efter en romersk muskelhjälte och umayyadiska härskare. Herkules har lämnat kolonner snarare än stordåd efter sig.",
+        "Sju kullar blev så småningom betydligt fler när staden växte. Nedanför höjderna ligger en romersk teater med plats för omkring sex tusen åskådare.",
+        "Nu landar vi i Jordaniens huvudstad, öster om floden som gett landet dess namn. Härifrån går många resenärers färd vidare mot Petra och Döda havet."
+      ],
+      "lat": 31.9539,
+      "lng": 35.9106
+    },
+    {
+      "destination": "Marrakech",
+      "accept": [],
+      "clues": [
+        "Här kunde Yves Saint Laurent hitta färg långt från catwalken. I trädgården han räddade tillsammans med Pierre Bergé spelar koboltblått huvudrollen.",
+        "Almoraviderna grundade staden på 1000-talet. Deras gamla maktcentrum har sedan dess bytt härskare oftare än det bytt jordnära färgskala.",
+        "Atlasbergen reser sig bortom denna röda stad, där gränderna erbjuder fler vägval än vägskyltar. Innanför murarna väntar soukernas myller.",
+        "Koutoubias minaret vakar över staden, medan berättare och musiker samlar publik på torget Jemaa el-Fna.",
+        "Vi söker en av Marockos kungliga städer, känd för Jemaa el-Fna och den blå Majorelleträdgården. Dess smeknamn är den röda staden."
+      ],
+      "lat": 31.6295,
+      "lng": -7.9811
+    },
+    {
+      "destination": "Dakar",
+      "accept": [],
+      "clues": [
+        "Här kunde vägen från dikt till diktat gå via presidentpalatset. Landets första president var en poet och en av négritudens främsta röster.",
+        "En son av staden har gjort mbalax till världsmusik. Youssou N’Dours röst når betydligt längre än våra tågräls.",
+        "Utanför kusten ligger Gorée, vars färgstarka hus bär på mörka minnen av slavhandeln. Ön finns på Unescos världsarvslista.",
+        "Vårt resmål gav namn åt ett berömt rally från Paris. Tävlingen har sedan länge flyttat, men namnet kör vidare.",
+        "Vi når Senegals huvudstad på Kap Verde-halvön, nära det afrikanska fastlandets västligaste punkt. Här sätter Atlanten stopp för fortsatt färd västerut."
+      ],
+      "lat": 14.7167,
+      "lng": -17.4677
+    },
+    {
+      "destination": "New Orleans",
+      "accept": [],
+      "clues": [
+        "Här föddes Paul Morphy, som satte Europas schackmästare på plats. På hans bräde var kungarna betydligt mindre trygga än hemma.",
+        "Här kunde begäret förr åka spårvagn: en linje med namnet Desire gav titel åt Tennessee Williams berömda pjäs.",
+        "Staden har haft både franska och spanska herrar. När Napoleon sålde Louisiana till USA 1803 följde denna viktiga hamn med på köpet.",
+        "Vid Mississippi fick jazzen tidigt luft under vingarna. Här föddes Louis Armstrong, vars trumpet skulle höras långt bortom flodens stränder.",
+        "Vi söker Louisianas stad med French Quarter och Bourbon Street. Under Mardi Gras fylls gatorna av parader, masker och pärlhalsband."
+      ],
+      "lat": 29.9511,
+      "lng": -90.0715
+    },
+    {
+      "destination": "Montreal",
+      "accept": [],
+      "clues": [
+        "Te och apelsiner blev odödliga när en lokal poet lät Suzanne föra lyssnaren ner till floden. Leonard Cohen hittade sångens stoff nära hemmet.",
+        "Här staplade Moshe Safdie bostäder som byggklossar inför världsutställningen 1967. Experimentet fick ett namn som låter mer som en livsmiljö än en adress.",
+        "Vintern kan kringgås genom ett vidsträckt nät av gångar under centrum. Ovan jord har stadens Canadiens gjort ishockey till ett kulturarv.",
+        "Ett kungligt berg gav staden dess namn, och Jacques Cartier besökte trakten långt före både skyskrapor och puckar. Från höjden blickar man ut över en stad på en ö.",
+        "Vi söker Kanadas näst största stad, i Québec vid Saint Lawrencefloden. Här samsas franskan med engelskan, och Notre-Dame är en av gamla stadens stora sevärdheter."
+      ],
+      "lat": 45.5019,
+      "lng": -73.5674
+    },
+    {
+      "destination": "Buenos Aires",
+      "accept": [],
+      "clues": [
+        "Här blev labyrinternas litteräre mästare chef över nationalbiblioteket medan synen slocknade. För Borges var paradiset ändå ett slags bibliotek.",
+        "En liten flicka med stora frågor och starka åsikter om soppa sitter staty i San Telmo. Mafalda är betydligt mer världsvan än hennes ålder antyder.",
+        "Maktens fasad går i rosa, men historien är långt ifrån pastellfärgad. Från palatsets balkong talade Eva Perón till folket.",
+        "I La Boca tävlar färgglada hus med fotbollens blågula passion. Här har tangon hemmaplan, och Maradona spelade för Boca Juniors.",
+        "Vi söker Argentinas huvudstad vid Río de la Plata. Namnet lovar goda vindar."
+      ],
+      "lat": -34.6037,
+      "lng": -58.3816
+    },
+    {
+      "destination": "Wellington",
+      "accept": [],
+      "clues": [
+        "Ett par brittiska gummistövlar kan sätta dig på rätt spår. Stadens namngivare satte däremot punkt för Napoleons comeback.",
+        "Här föddes Katherine Mansfield, som gjorde den korta berättelsen till stor litteratur. Själv sökte hon sig långt bort från födelsestadens stränder.",
+        "På halvön Miramar får fantasin praktiska händer hos Wētā. Här har Midgårds varelser fått hjälp att lämna böckernas sidor.",
+        "Från Lambton Quay drar en röd kabelbana upp mot Kelburn. Nere bland maktens byggnader står en berömd bikupa utan honungsproduktion.",
+        "Vi söker Nya Zeelands huvudstad, vid Nordöns sydspets. På andra sidan Cooksundet väntar Sydön."
+      ],
+      "lat": -41.2865,
+      "lng": 174.7762
+    },
+    {
+      "destination": "Samarkand",
+      "accept": [],
+      "clues": [
+        "Här tog en världserövrares sonson sikte på himlen i stället för grannländerna. Ulug Beg lät stjärnornas positioner bli noggrant räknade.",
+        "Vid Afrasiab finns en äldre stad under jord och väggmålningar där främmande sändebud ännu kommer på besök. Diplomatin har överlevt sina diplomater.",
+        "Timur gjorde staden till huvudstad i sitt välde och vilar här i Gur-e Amir. Erövrarens sista adress kröns av en blå kupol.",
+        "Vi är i Uzbekistan, vid en av Sidenvägens stora knutpunkter. Här möttes handelsvägarna mellan Kina, Persien och Medelhavet.",
+        "På Registan står tre praktfulla madrasor kring samma torg. Tillsammans med Buchara är detta en av Uzbekistans mest berömda historiska städer."
+      ],
+      "lat": 39.6542,
+      "lng": 66.9597
+    },
+    {
+      "destination": "Sofia",
+      "accept": [],
+      "clues": [
+        "Ett kvinnonamn leder tanken fel: här är det visheten som har fått sista ordet på kartan.",
+        "Under dagens gator ligger spår av Serdica. Romarna hann sätta sin prägel långt innan staden fick sitt nuvarande namn.",
+        "Här kan spårvagnsresan följas av en bergstur: Vitosja reser sig alldeles intill storstadslivet.",
+        "Alexander Nevskij har gett namn åt en väldig katedral, vars gyllene kupoler hör till stadens främsta kännetecken.",
+        "Vi söker Bulgariens huvudstad, där en gammal kyrka gav staden dess namn."
+      ],
+      "lat": 42.6977,
+      "lng": 23.3219
+    },
+    {
+      "destination": "Lissabon",
+      "accept": [],
+      "clues": [
+        "Här kunde en enda poet hålla ett helt litterärt sällskap vid liv: Fernando Pessoa gav sina andra jag både namn och egna författarröster.",
+        "På fasaderna blir kakel till berättelser, medan ett torn i Belém minner om tiden då horisonten var början på ett imperium.",
+        "År 1755 skakades inte bara marken här, utan också Europas tro på en välordnad värld. Efter katastrofen fick de centrala kvarteren en rakare framtid.",
+        "Gula spårvagnar klättrar mellan kullarna, och i Alfamas gränder får längtan röst genom fadon.",
+        "Vi söker Portugals huvudstad, där floden Tejo vidgar sig inför mötet med Atlanten. På andra stranden breder en väldig Kristusstaty ut armarna."
+      ],
+      "lat": 38.7223,
+      "lng": -9.1393
+    },
+    {
+      "destination": "Taipei",
+      "accept": [],
+      "clues": [
+        "Här kan en grönsak vara en kejserlig dyrgrip. En liten kinakål av jade hör till palatsmuseets mest berömda skatter.",
+        "Mannen som förlorade fastlandet har fått en monumental minneshall här. Under blått tak står Chiang Kai-shek staty.",
+        "Vi lämnar gatans myller och tar linbanan till Maokong. Där får utsikten gärna dra en stund tillsammans med teet.",
+        "Vid Longshan-templet stiger rökelsen, medan Shilins nattmarknad lockar med helt andra dofter. Genom staden flyter Tamsuifloden.",
+        "Vi söker Taiwans huvudstad. Dess mest berömda skyskrapa har 101 våningar och var en gång högst i världen."
+      ],
+      "lat": 25.033,
+      "lng": 121.5654
+    },
+    {
+      "destination": "Singapore",
+      "accept": [],
+      "clues": [
+        "En fröken blommar i nationens självbild: orkidéhybriden Vanda Miss Joaquim bär namn efter en kvinna med armeniska rötter.",
+        "Fyra språk har officiell status, men när nationalsången ljuder är det malajiskan som får sista ordet.",
+        "Stamford Raffles steg i land här 1819. Hans efternamn lever kvar på ett hotell där en berömd cocktail blandades till.",
+        "Vi söker en önation strax norr om ekvatorn, med broförbindelser till Malaysia. Här ryms både finansskyskrapor och matstånd under samma tropiska himmel.",
+        "Vid Marina Bay sprutar en figur med lejonhuvud och fiskkropp vatten. Merlion vakar över stadsstaten vars namn betyder lejonstaden."
+      ],
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    {
+      "destination": "Katmandu",
+      "accept": [],
+      "clues": [
+        "Här kan det gudomliga ha flätor och läxor: en ung flicka vördas som den levande gudinnan Kumari.",
+        "När västerlandets ungdom sökte österlandets svar blev Freak Street en hållplats på hippieleden.",
+        "På Durbartorget samsas kungliga minnen med helgedomar; jordbävningen 2015 slog hårt mot detta historiska hjärta.",
+        "Ovanför dalen vakar Swayambhunaths målade ögon, medan apor rör sig kring stupan och Bagmati flyter genom staden.",
+        "Vi söker Nepals huvudstad, i en dal söder om Himalayas högsta toppar."
+      ],
+      "lat": 27.7172,
+      "lng": 85.324
+    },
+    {
+      "destination": "Beirut",
+      "accept": [],
+      "clues": [
+        "Här vägde orden tungt långt innan dagens rubriker: stadens berömda rättsskola utbildade jurister i romarriket. Till sist skakade marken sönder lagens lärosäte.",
+        "Fairuz har sjungit sin kärlek till vårt resmål. I hennes sång blir staden både ett sår och en famn.",
+        "En gång drogs en grön linje genom stadens hjärta. Namnet låter fridfullt, men gränsen skilde öst från väst under inbördeskriget.",
+        "Vid Raouché står duvornas klippor ute i Medelhavet. Längs strandpromenaden Corniche rör sig livet vidare på land.",
+        "Vi söker Libanons huvudstad, där Medelhavet möter ett land med en ceder på flaggan."
+      ],
+      "lat": 33.8938,
+      "lng": 35.5018
+    },
+    {
+      "destination": "Tunis",
+      "accept": [],
+      "clues": [
+        "Här föddes en tänkare som såg historien som mer än en rak väg framåt. Ibn Khalduns idéer om samhällens uppgång och fall gör resmålet till en plats för långa perspektiv.",
+        "Paul Klee kom hit 1914 på en resa där färgen fick en avgörande roll i hans konst. Vi söker alltså en stad som hjälpte en målare att se världen i nytt ljus.",
+        "I den världsarvslistade medinan leder gränderna till en moské vars namn betyder olivträdet. Här har både handel och lärdom slagit djupa rötter.",
+        "I storstadsområdet ligger Karthagos ruiner, där en gång Roms stora rival blomstrade. Strax intill lockar Sidi Bou Saïd med vita hus och blå detaljer.",
+        "Vi söker Tunisiens huvudstad, nära Medelhavet i landets norra del. Landet och staden bär nästan samma namn."
+      ],
+      "lat": 36.8065,
+      "lng": 10.1815
+    },
+    {
+      "destination": "Nairobi",
+      "accept": [],
+      "clues": [
+        "En dansk baronessas kaffedrömmar slog rot i utkanten, men det var berättelserna som gav den bestående skörden. Karen Blixens hem är numera museum.",
+        "Här växte ett grönt bälte fram utan att någon behövde dra åt svångremmen. Wangari Maathais rörelse gjorde trädplantering till en kamp för både miljö och demokrati.",
+        "Vår destination började som ett järnvägsläger på vägen från Mombasa mot Victoriasjön. Rälsen banade väg för en storstad på höglandet.",
+        "Strax söder om höghusen kan lejon och giraffer fånga blicken. Stadens egen nationalpark låter savannen möta huvudstadens silhuett.",
+        "Vi når Kenyas huvudstad, vars namn kommer från ett massajiskt uttryck för svalt vatten. Här har FN ett av sina stora kontor."
+      ],
+      "lat": -1.2921,
+      "lng": 36.8219
+    },
+    {
+      "destination": "San Francisco",
+      "accept": [],
+      "clues": [
+        "En bayersk invandrare fann sin guldåder i slitstarkt tyg snarare än i berget. Här byggde Levi Strauss en affär som skulle sätta nitar i världens garderober.",
+        "Här lät Dashiell Hammett en maltesisk falk kasta långa skuggor över Sam Spades tillvaro. Det som glimmar är inte alltid guld, särskilt inte i en detektivroman.",
+        "År 1906 skakade marken, och bränderna gjorde katastrofen ännu större. Staden reste sig igen på sina branta backar.",
+        "Ute i bukten ligger Alcatraz, där Al Capone fick en adress han knappast hade valt själv. På fastlandet klättrar kabelspårvagnar genom gatunätet.",
+        "Vi är i Kalifornien, där Golden Gate-bron spänner sin rödorange båge över sundet mot Stilla havet. Trots namnet är den gyllene porten alltså inte gul."
+      ],
+      "lat": 37.7749,
+      "lng": -122.4194
+    },
+    {
+      "destination": "Melbourne",
+      "accept": [],
+      "clues": [
+        "En fladdermusman skymtar i stadens grundarhistoria, men lämna Gotham hemma: här hette pionjären faktiskt Batman.",
+        "På delstatsbiblioteket står en rustning som inte tillhörde någon riddare. Den bars av den laglöse Ned Kelly.",
+        "Här kan bilisten behöva hålla till vänster för att svänga höger. Spårvagnarna får företräde i denna trafikens lilla tankevurpa.",
+        "Floden Yarra rinner genom staden som hyste Australiens federala parlament innan Canberra tog över.",
+        "Vi söker huvudstaden i delstaten Victoria. Här börjar tennisens Grand Slam-år med Australian Open."
+      ],
+      "lat": -37.8136,
+      "lng": 144.9631
+    },
+    {
+      "destination": "Buchara",
+      "accept": [],
+      "clues": [
+        "Här fick en blivande läkekonstens gigant tillgång till ett furstligt bibliotek. Ibn Sina skulle senare bli känd i Europa som Avicenna – ett namn med närmast kanonisk klang.",
+        "Här kan tegel vara både byggsten och broderi. Samanidernas mausoleum låter murverket skapa mönster som skiftar med ljuset.",
+        "Bakom citadellet Arks murar satt en emir, men hans välde fick ett rött slut. Röda armén intog staden 1920.",
+        "Sidenvägens resenärer kunde orientera sig efter Kaljanminareten. Vid dess fot ligger en monumental moské och mitt emot den Mir-i Arab-madrasan.",
+        "Vi är i Uzbekistan, väster om Samarkand och nära Kyzylkums öken. Kring dammen Ljabi-Hauz ligger medresor i en av Centralasiens mest berömda gamla handelsstäder."
+      ],
+      "lat": 39.7747,
+      "lng": 64.4286
+    },
+    {
+      "destination": "Bukarest",
+      "accept": [],
+      "clues": [
+        "Här föddes en tänkare som gjorde det heliga och det profana till ett världsberömt motsatspar. Mircea Eliade skulle finna fler världar i religionerna än på kartan.",
+        "George Enescu ger namn åt en stor musikfestival här. I stadens ateneum får tonerna sällskap av en fresk över landets historia.",
+        "Staden kallades en gång ”Lilla Paris”, och en triumfbåge hjälper fortfarande smeknamnet på traven. Men floden som rinner här heter inte Seine.",
+        "Ceaușescu lät resa ett parlamentspalats i en skala som gör ordet storhetsvansinne nästan blygsamt. För bygget fick stora delar av äldre kvarter ge vika.",
+        "Vi söker Rumäniens huvudstad vid floden Dâmbovița. Härifrån är det längre till Transsylvaniens slott än vampyrturisten kanske hoppas."
+      ],
+      "lat": 44.4268,
+      "lng": 26.1025
+    },
+    {
+      "destination": "Palermo",
+      "accept": [],
+      "clues": [
+        "Här föddes fursten som lät en leopard bli litteratur. Hos Giuseppe Tomasi di Lampedusa kan förändring vara det listigaste sättet att bevara det gamla.",
+        "Röda skjortor gjorde entré när Garibaldi och hans följe tog staden. Ön blev en språngbräda för ett enat Italien.",
+        "I det normandiska palatsets kapell samsas bysantinska mosaiker med ett arabiskt präglat trätak. Här talar kungamakten flera kulturers bildspråk.",
+        "På operahuset Teatro Massimos trappa får familjen Corleones saga en blodig upplösning i den tredje Gudfadern-filmen. Stadens skyddshelgon Rosalia erbjuder ett fredligare beskydd.",
+        "Vi söker Siciliens huvudstad, vid Tyrrenska havet och i skuggan av Monte Pellegrino. Italiens stövel har alltså sparkat oss ända ut på ön."
+      ],
+      "lat": 38.1157,
+      "lng": 13.3615
+    },
+    {
+      "destination": "Åbo",
+      "accept": [],
+      "clues": [
+        "Här verkade en biskop som gav finskan bokstäver att stå på. Mikael Agricolas ABC-bok blev en milstolpe för det finska skriftspråket.",
+        "Elden ritade om framtiden 1827, och Carl Ludvig Engel fick dra de nya linjerna. Breda gator skulle göra nästa katastrof mindre lättantändlig.",
+        "Här grundades landets första universitet 1640. Efter den stora branden flyttade det till Helsingfors, dit huvudstadsrollen redan hade gått.",
+        "En å med namnet Aura leder oss genom staden mot ett medeltida slott nära mynningen. Därifrån ligger skärgården öppen mot Sverige.",
+        "Vi söker Finlands äldsta stad, vars domkyrka är landets nationalhelgedom. På finska heter resmålet Turku."
+      ],
+      "lat": 60.4518,
+      "lng": 22.2666
+    },
+    {
+      "destination": "Liverpool",
+      "accept": [],
+      "clues": [
+        "Mannen bakom Den eldröda bokstaven fick här sköta amerikanska angelägenheter med konsulns penna. Nathaniel Hawthorne kom alltså inte bara för att samla romanstoff.",
+        "Här kan hoppet leda från en katedral till en annan. Hope Street förbinder stadens anglikanska och katolska katedraler.",
+        "Fotbollens färgskala delar staden i rött och blått. På Anfield lovar sången att du aldrig ska behöva gå ensam.",
+        "Fyra lokala pojkar fick världen att lyssna, och en källarklubb blev en vallfartsort. På Cavern Club tog Beatles viktiga steg mot berömmelsen.",
+        "Vi söker hamnstaden vid Merseys mynning i nordvästra England. Härifrån spreds både handel över haven och den musikvåg som kallades Merseybeat."
+      ],
+      "lat": 53.4084,
+      "lng": -2.9916
+    },
+    {
+      "destination": "Yogyakarta",
+      "accept": [],
+      "clues": [
+        "Här har ett gammalt maktcentrum fått silverkant: i Kotagede lever silversmidet vidare där Matarams härskare en gång hade sitt säte.",
+        "Ett stort universitet bär Gadjah Madas namn. Den medeltida maktbyggaren har fått låna sin identitet åt betydligt fredligare erövringar av kunskap.",
+        "Här är sultanen inte bara ett historiskt ornament. Han är också guvernör i den särskilda region som omger staden.",
+        "Utanför staden möter Buddhas stenberättelser hinduismens höga spiror: Borobudur ligger åt nordväst och Prambanan åt öster.",
+        "Vi är på Java, i staden som var Indonesiens huvudstad under delar av självständighetskampen. Längs den berömda gatan Malioboro väntar dagens folkliv."
+      ],
+      "lat": -7.7956,
+      "lng": 110.3695
+    },
+    {
+      "destination": "Kapstaden",
+      "accept": [],
+      "clues": [
+        "Här föddes J.M. Coetzee, som senare lät litteraturen hamna i Onåd men själv belönades med Nobelpriset.",
+        "Här fick uttrycket att ge någon sitt hjärta en ny, bokstavlig betydelse när Christiaan Barnard utförde världens första hjärttransplantation mellan människor.",
+        "District Six tömdes genom apartheidregimens tvångsförflyttningar. Ute i bukten ligger ön där Nelson Mandela satt fängslad i många år.",
+        "Söderut på halvön väntar Godahoppsudden, medan stadens berömda berg dukar upp en nästan plan bordsskiva mot himlen.",
+        "Vi söker Sydafrikas lagstiftande huvudstad, med parlamentet vid Taffelbergets fot och Robben Island utanför kusten."
+      ],
+      "lat": -33.9249,
+      "lng": 18.4241
+    },
+    {
+      "destination": "Chicago",
+      "accept": [],
+      "clues": [
+        "Här fick en squashbana en oväntad roll i världshistorien: under läktarna tog Enrico Fermi kontroll över en kärnreaktion.",
+        "Bluesen kom norrut med den stora migrationen och kopplade in förstärkaren. Muddy Waters blev en av stadens tongivande röster.",
+        "En brand 1871 lade stora delar av staden i aska. Kon som brukar få skulden hör däremot hemma i skrönornas stall.",
+        "Här går tåget högt medan floden har fått lära sig att rinna åt andra hållet. Vid Michigansjön gör centrum en loop.",
+        "Vi söker USA:s tredje största stad, i Illinois. Willis Tower reser sig över en plats där både pizzan och arkitekturen gärna tar på höjden."
+      ],
+      "lat": 41.8781,
+      "lng": -87.6298
+    },
+    {
+      "destination": "Mexico City",
+      "accept": [],
+      "clues": [
+        "Här kan en evig ungdom bära gälar: i Xochimilcos kanaler lever axolotlen, som behåller sina larvdrag även som vuxen.",
+        "En örn med en orm har blivit nationens signatur. Motivet knyts till berättelsen om hur en stad grundades på en ö i en sjö.",
+        "I Coyoacán får blått en alldeles särskild konstnärlig laddning. Frida Kahlos hem har blivit museum.",
+        "Under storstadens gator vilar spåren av Tenochtitlan, aztekernas huvudstad. Vid det stora torget ligger resterna av Templo Mayor.",
+        "Vi befinner oss högt över havet i Mexikos huvudstad. Vid Zócalo möts katedralen, Nationalpalatset och ekon från ett äldre rike."
+      ],
+      "lat": 19.4326,
+      "lng": -99.1332
+    },
+    {
+      "destination": "Valparaíso",
+      "accept": [],
+      "clues": [
+        "En nobelprisad ordsjöman fann sin utsikt i La Sebastiana. Här kunde Pablo Neruda låta blicken segla medan huset låg kvar på land.",
+        "Här har vardagens uppförsbackar fått egna hissar. De historiska bergbanorna hjälper till där färgglada kvarter klättrar från hamnen.",
+        "Landets lagar diskuteras här, trots att huvudstaden ligger inåt land. Nationalkongressen har sitt säte i denna stad vid havet.",
+        "Den historiska hamnstaden finns på Unescos världsarvslista. Grannen Viña del Mar bjuder på badliv vid samma ocean.",
+        "Vi söker en chilensk hamnstad vid Stilla havet, nordväst om Santiago. Dess namn kan översättas till ”Paradisdalen”."
+      ],
+      "lat": -33.0472,
+      "lng": -71.6127
+    },
+    {
+      "destination": "Almaty",
+      "accept": [],
+      "clues": [
+        "Här har släktforskning en kärna: i traktens berg växer vildäpplet Malus sieversii, en viktig anfader till våra odlade äpplen.",
+        "En katedral visar att trä kan stå pall när marken tappar fattningen. Byggnaden som förknippas med Andrej Zenkov överlevde den stora jordbävningen 1911.",
+        "På Medeus högt belägna skridskobana har sekunder jagats i tunn bergsluft. Ovanför väntar skidorten Sjymbulak.",
+        "Här förlorade man regeringen men inte storstadslivet. År 1997 flyttade Kazakstan sin huvudstad härifrån till staden som nu heter Astana.",
+        "Vi söker Kazakstans största stad, vid Tian Shans fot. Namnet förknippas med äpplen, men det är inte frukten utan staden som ska plockas."
+      ],
+      "lat": 43.2389,
+      "lng": 76.8897
+    },
+    {
+      "destination": "Dublin",
+      "accept": [],
+      "clues": [
+        "Vi söker inte grevens transsylvanska hemtrakt, utan födelsestaden för mannen som gav honom huggtänder i litteraturen.",
+        "Här fick Händels Messias möta sin första publik. Halleluja kom alltså inte först från London.",
+        "En enda junidag räckte för att ge staden ett helt litterärt universum. Varje år följer läsare i Leopold Blooms fotspår.",
+        "Liffey delar staden, medan Guinness förenar många av dess pubgäster. På Trinity College vårdas den praktfulla Book of Kells.",
+        "Vi är i Irlands huvudstad, där kvarteren kring Temple Bar lockar med musik och pubar."
+      ],
+      "lat": 53.3498,
+      "lng": -6.2603
+    },
+    {
+      "destination": "Lahore",
+      "accept": [],
+      "clues": [
+        "Vår resa börjar grensle över en kanon, åtminstone om vi följer pojken i Kiplings ”Kim”. Vapnet finns kvar, men romanfiguren får vi själva föreställa oss.",
+        "Här vilar Muhammad Iqbal, poeten vars tankar gav näring åt drömmen om ett muslimskt hemland. Hans grav ligger intill en moské med kejserliga anspråk.",
+        "Mogulerna lämnade både maktens murar och lustgårdens vatten efter sig. Stadens fort och Shalimarträdgårdar delar plats på världsarvslistan.",
+        "Strax österut blir en gränsstängning rena föreställningen, med höga sparkar och flaggor som halas. Vid Wagah möter Pakistan Indien med militär koreografi.",
+        "Vi söker huvudstaden i Pakistans Punjab, vid floden Ravi. Här reser Badshahimoskén sina minareter över en stad som länge varit ett centrum för punjabisk kultur."
+      ],
+      "lat": 31.5204,
+      "lng": 74.3587
+    },
+    {
+      "destination": "Addis Abeba",
+      "accept": [],
+      "clues": [
+        "Här fick jazzen en egen etiopisk dialekt. Mulatu Astatke lät vibrafonens klang möta hemlandets tonskalor.",
+        "En världsberömd Lucy har sitt hem på stadens nationalmuseum. Hon är inget popfenomen, men fick sitt namn efter en Beatleslåt.",
+        "Kejsarparet Menelik II och Taytu flyttade hovlivet från Entotos höjder hit. Varma källor bidrog till att platsen föll kejsarinnan i smaken.",
+        "Drygt två kilometer över havet samlas en hel kontinents diplomati. Afrikanska unionen har sitt högkvarter här.",
+        "Vi söker Etiopiens huvudstad, vars namn betyder ungefär ”ny blomma” på amhariska."
+      ],
+      "lat": 9.03,
+      "lng": 38.74
+    },
+    {
+      "destination": "Boston",
+      "accept": [],
+      "clues": [
+        "Här fick uttrycket att drunkna i sötma en mörk verklighetsbakgrund, när en brusten tank lät melass välla genom ett kvarter.",
+        "Hos Isabella Stewart Gardner är även frånvaron utställd: tomma ramar vittnar om en konstkupp som ännu inte klarats upp.",
+        "En röd linje genom staden leder mellan revolutionens minnesmärken. Bland stoppen finns silversmeden Paul Reveres hem.",
+        "Här blev en tebjudning så upprorisk att lasten hamnade i hamnen. Protesten 1773 gav britterna annat än något varmt att dricka.",
+        "Vi söker huvudstaden i Massachusetts, där Charles River skiljer staden från Cambridge och dess universitet Harvard."
+      ],
+      "lat": 42.3601,
+      "lng": -71.0589
+    },
+    {
+      "destination": "Hobart",
+      "accept": [],
+      "clues": [
+        "Här har spelvinster fått ett underjordiskt efterliv: David Walsh lät sin förmögenhet bli ett museum där gammalt möter nytt och konsten gärna provocerar.",
+        "En son av staden blev Hollywoods Robin Hood. Errol Flynn fick dock sin första roll långt från Sherwoodskogen, på denna sydliga ö.",
+        "Vid Salamanca har hamnens gamla sandstensmagasin bytt last mot kultur. På lördagarna tar marknadsstånden över framför fasaderna.",
+        "När seglarna lämnar Sydney på annandag jul är det hit de vill. Bass sund kan göra vägen till målet betydligt mindre julfridfull.",
+        "Vi söker Tasmaniens huvudstad, där floden Derwent möter havet. Ovanför staden reser sig berget kunanyi, också känt som Mount Wellington."
+      ],
+      "lat": -42.8821,
+      "lng": 147.3272
     }
   ]
 }
