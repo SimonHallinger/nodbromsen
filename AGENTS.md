@@ -36,3 +36,4 @@ use the editor.
 - The host's browser drives the clue clock (calls next_clue/arrive); the server only stores clue_ends_at.
 - Train background is a pure canvas engine in src/components/train/TrainWindow.tsx; no video/audio files (squeal is synthesized with Web Audio).
 - All UI copy is Swedish; never use names, logos or music from existing TV shows.
+- Player QR/URL on preview hosts points to the published site (src/lib/game/publicUrl.ts). Why: preview requires Lovable sign-in.

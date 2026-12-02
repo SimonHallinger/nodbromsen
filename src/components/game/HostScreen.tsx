@@ -7,6 +7,7 @@ import { TrainWindow } from "@/components/train/TrainWindow";
 import { useRoom } from "@/lib/game/useRoom";
 import { POINTS, errMsg, lastBrake, scoresFor, type Team } from "@/lib/game/types";
 import { playSqueal, unlockAudio } from "@/lib/game/sound";
+import { playerOrigin } from "@/lib/game/publicUrl";
 
 type BrakeFx = { key: number; team: Team | undefined; points: number };
 
@@ -23,7 +24,7 @@ export function HostScreen({ code }: { code: string }) {
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setOrigin(window.location.origin);
+    setOrigin(playerOrigin(window.location));
     const s = localStorage.getItem(`nb_host_${code}`);
     setSecret(s);
     if (!s) { setIsHost(false); return; }
