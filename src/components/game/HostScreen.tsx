@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { hasPendingAnswers } from "@/lib/game/progression";
 import { useRoom } from "@/lib/game/useRoom";
 import { POINTS, errMsg, lastBrake, scoresFor, type Team } from "@/lib/game/types";
-import { playSqueal, unlockAudio } from "@/lib/game/sound";
+import { unlockAudio } from "@/lib/game/sound";
 import { playerOrigin } from "@/lib/game/publicUrl";
 import { speak, stopSpeech } from "@/lib/game/speech";
 
@@ -59,7 +59,6 @@ export function HostScreen({ code }: { code: string }) {
     if (seenSeq.current === null) { seenSeq.current = lb.seq; return; }
     if (lb.seq > seenSeq.current) {
       seenSeq.current = lb.seq;
-      playSqueal();
       setFx({ key: lb.seq, team: teams.find((t) => t.id === lb.team_id), points: lb.points ?? 0 });
     } else seenSeq.current = lb.seq;
   }, [lb.seq, room, teams, lb.team_id, lb.points]);

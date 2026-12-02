@@ -35,7 +35,7 @@ use the editor.
 - Answer grading runs in SQL (nb_norm/nb_is_correct); src/lib/game/normalize.ts mirrors it for tests — change both together.
 - The host's browser drives the clue clock (calls next_clue/arrive); the server only stores clue_ends_at.
 - Pending locked answers block next_clue and arrive in SQL, mirrored by src/lib/game/progression.ts for host controls and tests. Why: neither timer nor manual controls may reveal clues or answers before every locked team submits.
-- MinimalBackdrop remains image-free; the quiz host uses TrainVideoBackdrop with a local asset pointer, silent real footage, and paused/reduced-motion playback. Why: the requested train video stays separate from other screens and the retired painted canvas. Squeal is synthesized with Web Audio.
+- MinimalBackdrop remains image-free; the quiz host uses TrainVideoBackdrop with a local asset pointer, silent real footage, and paused/reduced-motion playback. Why: the requested train video stays separate from other screens and the retired painted canvas. No sound plays when a team pulls the brake (user request).
 - All UI copy is Swedish. The app name "På Spåret" was chosen by the user (non-commercial use, their call); never add logos, music or graphics from existing TV shows.
 - Player QR/URL on preview hosts points to the published site (src/lib/game/publicUrl.ts). Why: preview requires Lovable sign-in.
 - "Peka på staden" mode is separate: point_* tables + pt_* RPCs, src/lib/point, src/components/point, routes /peka/*. Why: independent game loop from the train quiz.
