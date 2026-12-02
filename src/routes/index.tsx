@@ -8,9 +8,9 @@ import { errMsg } from "@/lib/game/types";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nödbromsen – frågesport på räls" },
-      { name: "description", content: "Skapa ett spel på storskärmen och gå med från mobilen. Gissa resmålet innan tåget anländer." },
-      { property: "og:title", content: "Nödbromsen – frågesport på räls" },
+      { title: "Nödbromsen – frågesport för storskärmen" },
+      { name: "description", content: "Skapa ett spel på storskärmen och gå med från mobilen. Gissa svaret med så få ledtrådar som möjligt." },
+      { property: "og:title", content: "Nödbromsen – frågesport för storskärmen" },
       { property: "og:description", content: "Skapa ett spel på storskärmen och gå med från mobilen." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -51,7 +51,7 @@ function Index() {
         <div className="glass w-full max-w-md rounded-3xl p-8 text-center shadow-2xl animate-rise">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Frågesport på räls</p>
           <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl">Nödbromsen</h1>
-          <p className="mt-3 text-muted-foreground">Gissa det hemliga resmålet. Ju tidigare ni bromsar, desto fler poäng.</p>
+          <p className="mt-3 text-muted-foreground">Gissa svaret utifrån ledtrådarna. Ju tidigare ni svarar, desto fler poäng.</p>
           <button
             onClick={create}
             disabled={busy}

@@ -129,7 +129,7 @@ export function HostScreen({ code }: { code: string }) {
           {phase !== "lobby" && (
             <div className="flex items-start justify-between gap-[2cqw]">
               <div className="glass rounded-full px-[1.6cqw] py-[0.6cqw] font-mono text-[1.2cqw] font-bold tracking-widest">
-                RESA {room.trip_index + 1} / {tripTotal} · <span className="text-accent">{code}</span>
+                RUNDA {room.trip_index + 1} / {tripTotal} · <span className="text-accent">{code}</span>
               </div>
               <div className="flex max-w-[60%] flex-wrap justify-end gap-[0.6cqw]">
                 {teams.map((t) => {
@@ -180,7 +180,7 @@ export function HostScreen({ code }: { code: string }) {
           {phase === "arrival" && trip && (
             <div className="absolute inset-x-[14cqw] top-[7cqw] animate-rise">
               <div className="glass rounded-[2cqw] p-[2.4cqw]">
-                <p className="text-[1.4cqw] uppercase tracking-[0.3em] text-muted-foreground">Vi har anlänt till</p>
+                <p className="text-[1.4cqw] uppercase tracking-[0.3em] text-muted-foreground">Rätt svar</p>
                 <h2 className="text-[5cqw] font-black leading-none">{trip.destination}</h2>
                 <div className="mt-[1.6cqw] space-y-[0.5cqw]">
                   {teams.map((t) => {
@@ -191,7 +191,7 @@ export function HostScreen({ code }: { code: string }) {
                         className="grid w-full grid-cols-[1.2cqw_14cqw_minmax(0,1fr)_6cqw_5cqw] items-center gap-[1cqw] rounded-[0.8cqw] bg-foreground/5 px-[1cqw] py-[0.6cqw] text-left text-[1.4cqw] transition hover:bg-foreground/10">
                         <span className="size-[1cqw] rounded-full" style={{ background: t.color }} />
                         <span className="truncate font-bold">{t.name}</span>
-                        <span className="truncate text-muted-foreground">{b ? (answers[b.id] ?? "– inget svar –") : "Drog aldrig i bromsen"}</span>
+                        <span className="truncate text-muted-foreground">{b ? (answers[b.id] ?? "– inget svar –") : "Svarade inte"}</span>
                         <span className="font-mono text-muted-foreground">{b ? `${b.points} p` : ""}</span>
                         <span className={`text-right font-mono font-black ${b?.correct ? "text-success" : "text-destructive"}`}>{b ? (b.correct ? `+${b.points}` : "0") : ""}</span>
                       </button>
@@ -207,7 +207,7 @@ export function HostScreen({ code }: { code: string }) {
               <div className="glass rounded-[2cqw] p-[2.4cqw]">
                 {phase === "final" ? (
                   <>
-                    <p className="text-[1.4cqw] uppercase tracking-[0.3em] text-muted-foreground">Slutstation</p>
+                    <p className="text-[1.4cqw] uppercase tracking-[0.3em] text-muted-foreground">Slutresultat</p>
                     <h2 className="text-[4.2cqw] font-black leading-none text-gold">{scores[0]?.team.name ?? "Ingen"} vinner!</h2>
                   </>
                 ) : (
@@ -238,7 +238,7 @@ export function HostScreen({ code }: { code: string }) {
           <>
             <div className="pointer-events-none absolute inset-0 animate-flash" style={{ background: "radial-gradient(circle at center, transparent 20%, color-mix(in oklab, var(--primary) 70%, transparent) 100%)" }} />
             <div className="pointer-events-none absolute top-1/2 left-1/2 animate-pop rounded-[2cqw] border border-primary/60 bg-primary/35 px-[4cqw] py-[2cqw] text-center shadow-2xl backdrop-blur-xl">
-              <p className="text-[6cqw] font-black leading-none">Nödbroms!</p>
+              <p className="text-[6cqw] font-black leading-none">Svar låst!</p>
               <p className="mt-[0.8cqw] text-[1.8cqw] font-bold">{fx.team?.name ?? "Ett lag"} låser på {fx.points} poäng</p>
             </div>
           </>
@@ -250,13 +250,13 @@ export function HostScreen({ code }: { code: string }) {
             <>
               <Ctl onClick={togglePause}>{paused ? "Fortsätt" : "Pausa"}</Ctl>
               <Ctl onClick={nextStep}>Nästa ledtråd →</Ctl>
-              <Ctl onClick={() => secret && void call(supabase.rpc("arrive", { p_secret: secret }))}>Framme</Ctl>
+              <Ctl onClick={() => secret && void call(supabase.rpc("arrive", { p_secret: secret }))}>Visa svaret</Ctl>
               <Ctl onClick={fullscreen}>Helskärm</Ctl>
             </>
           ) : (
             <>
               <button onClick={nextStep} className="rounded-full bg-primary px-[2cqw] py-[0.7cqw] text-[1.2cqw] font-extrabold text-primary-foreground">
-                {phase === "arrival" ? "Poängställning →" : phase === "scores" ? "Nästa resa →" : "Nytt spel"}
+                {phase === "arrival" ? "Poängställning →" : phase === "scores" ? "Nästa runda →" : "Nytt spel"}
               </button>
               <Ctl onClick={fullscreen}>Helskärm</Ctl>
             </>
@@ -282,7 +282,7 @@ function Lobby(props: {
   return (
     <div className="grid h-full grid-cols-[auto_minmax(0,1fr)] gap-[3cqw] pb-[6cqw]">
       <div className="glass flex flex-col items-center rounded-[2cqw] p-[2cqw]">
-        <p className="text-[1.3cqw] uppercase tracking-[0.3em] text-muted-foreground">Skanna för att kliva på</p>
+        <p className="text-[1.3cqw] uppercase tracking-[0.3em] text-muted-foreground">Skanna för att gå med</p>
         <div className="mt-[1.2cqw] rounded-[1.6cqw] bg-white p-[1.4cqw]">
           {props.url && <QRCodeSVG value={props.url} size={512} style={{ width: "19cqw", height: "19cqw" }} />}
         </div>
@@ -292,8 +292,8 @@ function Lobby(props: {
       </div>
       <div className="flex min-h-0 flex-col gap-[1.4cqw]">
         <div className="glass min-h-0 flex-1 overflow-hidden rounded-[2cqw] p-[2cqw]">
-          <h2 className="text-[2.2cqw] font-black">Ombord <span className="text-muted-foreground">({props.teams.length}/12)</span></h2>
-          {props.teams.length === 0 && <p className="mt-[1cqw] text-[1.4cqw] text-muted-foreground">Väntar på resenärer…</p>}
+          <h2 className="text-[2.2cqw] font-black">Lag <span className="text-muted-foreground">({props.teams.length}/12)</span></h2>
+          {props.teams.length === 0 && <p className="mt-[1cqw] text-[1.4cqw] text-muted-foreground">Väntar på lag…</p>}
           <ul className="mt-[1cqw] grid grid-cols-2 gap-[0.6cqw]">
             {props.teams.map((t) => (
               <li key={t.id} className="group flex items-center gap-[0.8cqw] rounded-[0.8cqw] bg-foreground/5 px-[1cqw] py-[0.6cqw] text-[1.5cqw] font-bold animate-rise">
@@ -306,12 +306,12 @@ function Lobby(props: {
           </ul>
         </div>
         <div className="glass flex flex-wrap items-center gap-[2cqw] rounded-[2cqw] p-[1.4cqw]">
-          <Segment label="Resor" options={[3, 5, 8, 12]} value={props.tripCount} onChange={(v) => props.onSettings(v, props.secs)} />
+          <Segment label="Rundor" options={[3, 5, 8, 12]} value={props.tripCount} onChange={(v) => props.onSettings(v, props.secs)} />
           <Segment label="Sekunder per ledtråd" options={[20, 30, 45, 60]} value={props.secs} onChange={(v) => props.onSettings(props.tripCount, v)} />
         </div>
         <button onClick={props.onStart} disabled={props.teams.length === 0}
           className="rounded-[1.6cqw] bg-primary py-[1.4cqw] text-[2.8cqw] font-black tracking-wide text-primary-foreground shadow-2xl transition hover:brightness-110 disabled:opacity-40">
-          Avgång
+          Starta spelet
         </button>
       </div>
     </div>

@@ -61,14 +61,14 @@ export function PlayScreen({ code }: { code: string }) {
   const tripTotal = room.trip_order.length || room.trip_count;
 
   return (
-    <Shell team={me} score={myScore} code={code} sub={room.phase === "lobby" ? "Lobby" : `Resa ${room.trip_index + 1} av ${tripTotal}`}>
+    <Shell team={me} score={myScore} code={code} sub={room.phase === "lobby" ? "Lobby" : `Runda ${room.trip_index + 1} av ${tripTotal}`}>
       {room.phase === "lobby" && (
         <div className="text-center animate-rise">
           <div className="mx-auto grid size-28 place-items-center rounded-full text-5xl font-black text-background shadow-2xl" style={{ background: me.color }}>
             {me.name.slice(0, 1).toUpperCase()}
           </div>
-          <h1 className="mt-6 text-3xl font-black">Ni är ombord!</h1>
-          <p className="mt-2 text-muted-foreground">Titta på storskärmen – tåget avgår snart.</p>
+          <h1 className="mt-6 text-3xl font-black">Ni är med!</h1>
+          <p className="mt-2 text-muted-foreground">Titta på storskärmen – spelet börjar snart.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-2">
             {teams.map((t) => (
               <span key={t.id} className={`flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold ${t.id === me.id ? "bg-foreground text-background" : "bg-secondary"}`}>
@@ -84,7 +84,7 @@ export function PlayScreen({ code }: { code: string }) {
 
       {room.phase === "travel" && !myBrake && (
         <div className="relative flex flex-col items-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">Bromsa nu och få</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">Svara nu och få</p>
           <p key={room.clue_index} className="font-mono text-7xl font-black text-accent animate-rise">{POINTS[room.clue_index]}<span className="text-2xl"> p</span></p>
           <div className="mt-3 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-foreground/10">
             <div className="h-full rounded-full bg-accent transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} />
@@ -109,7 +109,7 @@ export function PlayScreen({ code }: { code: string }) {
       )}
 
       {room.phase === "travel" && myBrake?.answered && (
-        <Ticket team={me} points={myBrake.points} answer={answers[myBrake.id] ?? localStorage.getItem(`nb_ans_${token}_${room.trip_index}`) ?? undefined} tripLabel={`Resa ${room.trip_index + 1}`} />
+        <Ticket team={me} points={myBrake.points} answer={answers[myBrake.id] ?? localStorage.getItem(`nb_ans_${token}_${room.trip_index}`) ?? undefined} tripLabel={`Runda ${room.trip_index + 1}`} />
       )}
 
       {room.phase === "arrival" && (
@@ -118,7 +118,7 @@ export function PlayScreen({ code }: { code: string }) {
           <h2 className="mt-1 text-4xl font-black">{trip?.destination ?? "…"}</h2>
           <div className="mt-8 rounded-3xl bg-card p-6">
             {!myBrake ? (
-              <p className="text-2xl font-bold text-muted-foreground">Ni drog aldrig i nödbromsen</p>
+              <p className="text-2xl font-bold text-muted-foreground">Ni svarade inte den här rundan</p>
             ) : myBrake.correct ? (
               <p className="text-5xl font-black text-success">Rätt! +{myBrake.points}</p>
             ) : (
@@ -130,7 +130,7 @@ export function PlayScreen({ code }: { code: string }) {
 
       {(room.phase === "scores" || room.phase === "final") && (
         <div className="animate-rise">
-          {room.phase === "final" && <p className="text-center text-sm uppercase tracking-[0.3em] text-muted-foreground">Slutstation</p>}
+          {room.phase === "final" && <p className="text-center text-sm uppercase tracking-[0.3em] text-muted-foreground">Slutresultat</p>}
           <h2 className="text-center text-4xl font-black">
             Plats {scores.findIndex((s) => s.team.id === me.id) + 1} av {scores.length}
           </h2>
@@ -196,13 +196,13 @@ function JoinForm({ code, kicked, onJoined }: { code: string; kicked: boolean; o
     }}>
       {kicked && <p className="mb-4 rounded-xl bg-destructive/15 p-3 text-center text-sm">Ert lag togs bort av värden. Gå med igen nedan.</p>}
       <p className="text-center font-mono text-sm tracking-[0.3em] text-accent">RUM {code}</p>
-      <h1 className="mt-1 text-center text-4xl font-black">Kliv ombord</h1>
+      <h1 className="mt-1 text-center text-4xl font-black">Gå med</h1>
       <label htmlFor="team-name" className="mt-8 block text-sm font-bold text-muted-foreground">Lagnamn</label>
       <input id="team-name" value={name} onChange={(e) => setName(e.target.value.slice(0, 24))} autoFocus maxLength={24}
         placeholder="T.ex. Rälsrövarna"
         className="mt-2 w-full rounded-2xl border border-input bg-card px-4 py-4 text-xl font-bold outline-hidden focus:border-ring" />
       <button disabled={busy || !name.trim()} className="mt-4 w-full rounded-2xl bg-primary py-4 text-xl font-black text-primary-foreground disabled:opacity-50">
-        {busy ? "Kliver på…" : "Kliv ombord"}
+        {busy ? "Går med…" : "Gå med"}
       </button>
     </form>
   );
@@ -239,7 +239,7 @@ function BrakeHandle({ disabled, onPull }: { disabled: boolean; onPull: () => Pr
         <div className="absolute inset-x-0 top-6 mx-auto h-[190px] w-2 rounded-full bg-foreground/15" />
         <button
           type="button"
-          aria-label="Dra i nödbromsen"
+          aria-label="Dra för att svara"
           disabled={disabled || busy}
           onPointerDown={(e) => { if (disabled || busy) return; e.currentTarget.setPointerCapture(e.pointerId); start.current = e.clientY; drag.current = { on: true, dy: 0 }; setDragging(true); }}
           onPointerMove={(e) => { if (!drag.current.on) return; const d = Math.max(0, Math.min(PULL, e.clientY - start.current)); drag.current.dy = d; setDy(d); }}
@@ -253,8 +253,8 @@ function BrakeHandle({ disabled, onPull }: { disabled: boolean; onPull: () => Pr
           <span className="mt-2 text-xs font-black tracking-widest">DRA</span>
         </button>
       </div>
-      <p className="mt-4 text-center text-lg font-black">{busy ? "Bromsar…" : "Dra handtaget nedåt"}</p>
-      <p className="text-center text-sm text-muted-foreground">När ni vet vart tåget är på väg</p>
+      <p className="mt-4 text-center text-lg font-black">{busy ? "Låser…" : "Dra nedåt för att svara"}</p>
+      <p className="text-center text-sm text-muted-foreground">När ni tror att ni vet svaret</p>
     </div>
   );
 }
@@ -273,12 +273,12 @@ function AnswerForm({ points, token, storeKey }: { points: number; token: string
       else localStorage.setItem(storeKey, text.trim());
     }}>
       <div className="rounded-2xl bg-primary/15 p-4 text-center">
-        <p className="text-sm font-bold uppercase tracking-widest text-primary">Nödbroms!</p>
+        <p className="text-sm font-bold uppercase tracking-widest text-primary">Ert svar!</p>
         <p className="text-2xl font-black">Låst på {points} poäng</p>
       </div>
       <label htmlFor="answer" className="mt-8 block text-2xl font-black">Vart är vi på väg?</label>
       <input id="answer" value={text} onChange={(e) => setText(e.target.value.slice(0, 60))} maxLength={60} autoFocus autoComplete="off"
-        placeholder="Skriv resmålet"
+        placeholder="Skriv ert svar"
         className="mt-3 w-full rounded-2xl border border-input bg-card px-4 py-4 text-2xl font-bold outline-hidden focus:border-ring" />
       <p className="mt-1 text-right font-mono text-xs text-muted-foreground">{text.length}/60</p>
       <button disabled={busy || !text.trim()} className="mt-3 w-full rounded-2xl bg-accent py-4 text-xl font-black text-accent-foreground disabled:opacity-50">
@@ -293,7 +293,7 @@ function Ticket({ team, points, answer, tripLabel }: { team: Team; points: numbe
     <div className="animate-rise">
       <div className="relative overflow-hidden rounded-3xl bg-ticket p-6 text-ticket-foreground shadow-2xl">
         <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest opacity-70">
-          <span>Biljett · {tripLabel}</span><span>{team.name}</span>
+          <span>Svar · {tripLabel}</span><span>{team.name}</span>
         </div>
         <div className="my-5 border-t-2 border-dashed border-ticket-foreground/25" />
         <p className="text-xs uppercase tracking-widest opacity-60">Ert svar</p>
@@ -301,7 +301,7 @@ function Ticket({ team, points, answer, tripLabel }: { team: Team; points: numbe
         <p className="mt-4 font-mono text-sm">{points} POÄNG</p>
         <div className="absolute right-4 bottom-6 rounded-lg border-4 border-primary px-3 py-1 font-mono text-3xl font-black tracking-widest text-primary animate-stamp">LÅST</div>
       </div>
-      <p className="mt-5 text-center text-muted-foreground">Ni bromsade på {points} poäng – tåget rullar vidare för de andra lagen</p>
+      <p className="mt-5 text-center text-muted-foreground">Ni låste på {points} poäng – de andra lagen spelar vidare</p>
     </div>
   );
 }

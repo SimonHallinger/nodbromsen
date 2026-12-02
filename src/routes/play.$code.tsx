@@ -5,9 +5,9 @@ export const Route = createFileRoute("/play/$code")({
   head: ({ params }) => ({
     meta: [
       { title: `Spela ${params.code} – Nödbromsen` },
-      { name: "description", content: "Gå med i Nödbromsen från mobilen och dra i bromsen när ni vet resmålet." },
+      { name: "description", content: "Gå med i Nödbromsen från mobilen och svara när ni vet." },
       { property: "og:title", content: "Nödbromsen – gå med" },
-      { property: "og:description", content: "Gå med från mobilen och dra i nödbromsen." },
+      { property: "og:description", content: "Gå med från mobilen och svara först." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
