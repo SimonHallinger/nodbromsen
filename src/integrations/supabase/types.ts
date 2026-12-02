@@ -638,6 +638,10 @@ export type Database = {
         Args: { p_count: number; p_exclude?: string[]; p_secret: string }
         Returns: Json
       }
+      nb_city_coords: {
+        Args: { p_name: string }
+        Returns: Record<string, unknown>
+      }
       nb_get_setup: { Args: { p_secret: string }; Returns: Json }
       nb_host_room: {
         Args: { p_secret: string }

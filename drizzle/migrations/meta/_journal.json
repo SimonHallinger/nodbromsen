@@ -92,6 +92,13 @@
       "when": 1796228092076,
       "tag": "0012_allow_12_second_clues",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796228169746,
+      "tag": "0013_city_coords_fallback",
+      "breakpoints": true
     }
   ]
 }
