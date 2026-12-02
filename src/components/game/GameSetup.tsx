@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { clueSchema, setupSchema } from "@/lib/game/setup";
-import { errMsg, POINTS } from "@/lib/game/types";
+import { CLUE_SECOND_OPTIONS, DEFAULT_CLUE_SECONDS, errMsg, POINTS } from "@/lib/game/types";
 
 export function GameSetup({ code }: { code: string }) {
   const navigate = useNavigate();
@@ -16,7 +16,7 @@ export function GameSetup({ code }: { code: string }) {
   const [clues, setClues] = useState<string[]>(["", "", "", "", ""]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [rounds, setRounds] = useState(5);
-  const [seconds, setSeconds] = useState(12);
+  const [seconds, setSeconds] = useState(DEFAULT_CLUE_SECONDS);
   type Round = { city: string; clues: string[]; lat?: number | null; lng?: number | null };
   const [list, setList] = useState<Round[]>([]);
   const [cur, setCur] = useState(0);
@@ -227,7 +227,7 @@ export function GameSetup({ code }: { code: string }) {
           </div>
           <div><label htmlFor="setup-seconds" className="mb-2 block text-sm font-semibold">Sekunder per ledtråd</label>
             <select id="setup-seconds" className="h-11 w-full rounded-lg border border-input bg-card px-3" value={seconds} onChange={(e) => { setSeconds(Number(e.target.value)); setSaved(false); }}>
-              {[12, 20, 30, 45, 60].map((n) => <option key={n} value={n}>{n} sekunder</option>)}
+              {CLUE_SECOND_OPTIONS.map((n) => <option key={n} value={n}>{n} sekunder</option>)}
             </select>
           </div>
         </section>

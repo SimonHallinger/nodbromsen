@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { canJoinGame, clueSchema, suggestionInput, cleanSuggestedClue } from "@/lib/game/setup";
+import { CLUE_SECOND_OPTIONS, DEFAULT_CLUE_SECONDS } from "@/lib/game/types";
+
+describe("Clue read-aloud timing", () => {
+  it("gives the read-aloud 20 seconds per clue by default", () => {
+    expect(DEFAULT_CLUE_SECONDS).toBe(20);
+  });
+  it("only offers durations the database accepts, including the default", () => {
+    expect(CLUE_SECOND_OPTIONS).toEqual([12, 20, 30, 45, 60]);
+    expect(CLUE_SECOND_OPTIONS).toContain(DEFAULT_CLUE_SECONDS);
+  });
+});
 
 describe("Game setup", () => {
   it("removes point prefixes from generated clue values", () => {

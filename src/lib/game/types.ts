@@ -10,6 +10,12 @@ export const POINTS = [10, 8, 6, 4, 2] as const;
 /** Max teams per room. Mirrors the cap in the join_room / pt_join RPCs – change both together. */
 export const MAX_TEAMS = 30;
 
+/** Seconds per clue, so the read-aloud has time to finish. Mirrors the rooms.clue_seconds default – change both together. */
+export const DEFAULT_CLUE_SECONDS = 20;
+
+/** The durations the setup screen offers. Mirrors the p_seconds check in the setup/settings RPCs – change both together. */
+export const CLUE_SECOND_OPTIONS = [12, 20, 30, 45, 60] as const;
+
 export function lastBrake(r: Room | null): LastBrake {
   const lb = (r?.last_brake ?? {}) as Record<string, unknown>;
   return {

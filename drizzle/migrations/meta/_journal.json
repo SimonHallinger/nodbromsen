@@ -120,6 +120,13 @@
       "when": 1796231433395,
       "tag": "0016_raise_team_cap_to_30",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796232658766,
+      "tag": "0017_clue_seconds_default_20",
+      "breakpoints": true
     }
   ]
 }

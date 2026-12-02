@@ -1,0 +1,1 @@
+ALTER TABLE public.rooms ALTER COLUMN clue_seconds SET DEFAULT 20;
