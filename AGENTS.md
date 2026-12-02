@@ -40,3 +40,4 @@ use the editor.
 - "Peka på staden" mode is separate: point_* tables + pt_* RPCs, src/lib/point, src/components/point, routes /peka/*. Why: independent game loop from the train quiz.
 - Pointing score math lives in SQL (pt_bearing/pt_angle_diff/pt_points); src/lib/point/scoring.ts mirrors it for tests – change both together. Raw headings stay in point_guess_raw until pt_reveal.
 - Globe (three/R3F) loads via React.lazy on an ssr:false route; earth texture is drawn from public/land.json (Natural Earth, public domain) on a canvas.
+- Hosts without WebGL get src/components/point/Globe2D.tsx (canvas orthographic globe, same props/look as Globe.tsx); keep both in sync. Why: some host browsers cannot create a WebGL context.

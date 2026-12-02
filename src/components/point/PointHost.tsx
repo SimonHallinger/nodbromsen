@@ -7,9 +7,10 @@ import { usePointRoom } from "@/lib/point/usePointRoom";
 import { pointScores } from "@/lib/point/types";
 import { playerOrigin } from "@/lib/game/publicUrl";
 import { errMsg } from "@/lib/game/types";
-import { GlobeBoundary, GlobeFallback, hasWebGL } from "./GlobeBoundary";
+import { GlobeBoundary, hasWebGL } from "./GlobeBoundary";
 
 const Globe = lazy(() => import("./Globe"));
+const Globe2D = lazy(() => import("./Globe2D"));
 
 export function PointHost({ code }: { code: string }) {
   const { room, teams, guesses, missing } = usePointRoom(code);
@@ -65,7 +66,7 @@ export function PointHost({ code }: { code: string }) {
 
   return (
     <main className="relative h-dvh overflow-hidden bg-[#070b16]">
-      {webgl === false ? <GlobeFallback /> : webgl && (
+      {webgl === false ? <Suspense fallback={null}><Globe2D target={target} revealed={revealed} arrows={arrows} spin={room.phase !== "round"} /></Suspense> : webgl && (
         <GlobeBoundary>
           <Suspense fallback={null}>
             <Globe target={target} revealed={revealed} arrows={arrows} spin={room.phase !== "round"} />
