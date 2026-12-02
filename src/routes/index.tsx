@@ -34,6 +34,16 @@ function Index() {
     void navigate({ to: "/host/$code", params: { code: d.code } });
   };
 
+  const createPoint = async () => {
+    setBusy(true);
+    const { data, error } = await supabase.rpc("pt_create_room");
+    setBusy(false);
+    if (error || !data) { toast.error(errMsg(error)); return; }
+    const d = data as { code: string; host_secret: string };
+    localStorage.setItem(`pt_host_${d.code}`, d.host_secret);
+    void navigate({ to: "/peka/host/$code", params: { code: d.code } });
+  };
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-background">
       <TrainWindow mode="idle" paused={false} brakeSeq={0} timeOfDay={1} station="Nödbromsen C" />
@@ -49,12 +59,23 @@ function Index() {
           >
             {busy ? "Skapar…" : "Skapa spel"}
           </button>
+          <button
+            onClick={createPoint}
+            disabled={busy}
+            className="mt-3 w-full rounded-2xl bg-accent px-6 py-3 text-lg font-extrabold text-accent-foreground shadow-lg transition hover:brightness-110 disabled:opacity-60"
+          >
+            Nytt läge: Peka på staden
+          </button>
           <form
             className="mt-6 flex gap-2"
             onSubmit={(e) => {
               e.preventDefault();
               const c = code.trim().toUpperCase();
-              if (c.length === 4) void navigate({ to: "/play/$code", params: { code: c } });
+              if (c.length !== 4) return;
+              void supabase.from("point_rooms").select("id").eq("code", c).maybeSingle().then(({ data }) => {
+                if (data) void navigate({ to: "/peka/play/$code", params: { code: c } });
+                else void navigate({ to: "/play/$code", params: { code: c } });
+              });
             }}
           >
             <label htmlFor="join-code" className="sr-only">Gå med med kod</label>

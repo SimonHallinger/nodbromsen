@@ -37,3 +37,6 @@ use the editor.
 - Train background is a pure canvas engine in src/components/train/TrainWindow.tsx; no video/audio files (squeal is synthesized with Web Audio).
 - All UI copy is Swedish; never use names, logos or music from existing TV shows.
 - Player QR/URL on preview hosts points to the published site (src/lib/game/publicUrl.ts). Why: preview requires Lovable sign-in.
+- "Peka på staden" mode is separate: point_* tables + pt_* RPCs, src/lib/point, src/components/point, routes /peka/*. Why: independent game loop from the train quiz.
+- Pointing score math lives in SQL (pt_bearing/pt_angle_diff/pt_points); src/lib/point/scoring.ts mirrors it for tests – change both together. Raw headings stay in point_guess_raw until pt_reveal.
+- Globe (three/R3F) loads via React.lazy on an ssr:false route; earth texture is drawn from public/land.json (Natural Earth, public domain) on a canvas.

@@ -90,6 +90,228 @@ export type Database = {
           },
         ]
       }
+      point_cities: {
+        Row: {
+          id: number
+          lat: number
+          lng: number
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          lat: number
+          lng: number
+          name: string
+        }
+        Update: {
+          id?: number
+          lat?: number
+          lng?: number
+          name?: string
+        }
+        Relationships: []
+      }
+      point_guess_raw: {
+        Row: {
+          guess_id: string
+          heading: number
+        }
+        ComputedFields: never
+        Insert: {
+          guess_id: string
+          heading: number
+        }
+        Update: {
+          guess_id?: string
+          heading?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "point_guess_raw_guess_id_fkey"
+            columns: ["guess_id"]
+            isOneToOne: true
+            referencedRelation: "point_guesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      point_guesses: {
+        Row: {
+          created_at: string
+          error_deg: number | null
+          heading: number | null
+          id: string
+          points: number
+          room_id: string
+          round_index: number
+          team_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          error_deg?: number | null
+          heading?: number | null
+          id?: string
+          points?: number
+          room_id: string
+          round_index: number
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          error_deg?: number | null
+          heading?: number | null
+          id?: string
+          points?: number
+          room_id?: string
+          round_index?: number
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "point_guesses_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "point_rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "point_guesses_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "point_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      point_room_secrets: {
+        Row: {
+          host_secret: string
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          host_secret?: string
+          room_id: string
+        }
+        Update: {
+          host_secret?: string
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "point_room_secrets_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: true
+            referencedRelation: "point_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      point_rooms: {
+        Row: {
+          city_lat: number | null
+          city_lng: number | null
+          city_name: string | null
+          city_order: number[]
+          code: string
+          created_at: string
+          id: string
+          phase: string
+          round_count: number
+          round_ends_at: string | null
+          round_index: number
+          round_seconds: number
+        }
+        ComputedFields: never
+        Insert: {
+          city_lat?: number | null
+          city_lng?: number | null
+          city_name?: string | null
+          city_order?: number[]
+          code: string
+          created_at?: string
+          id?: string
+          phase?: string
+          round_count?: number
+          round_ends_at?: string | null
+          round_index?: number
+          round_seconds?: number
+        }
+        Update: {
+          city_lat?: number | null
+          city_lng?: number | null
+          city_name?: string | null
+          city_order?: number[]
+          code?: string
+          created_at?: string
+          id?: string
+          phase?: string
+          round_count?: number
+          round_ends_at?: string | null
+          round_index?: number
+          round_seconds?: number
+        }
+        Relationships: []
+      }
+      point_team_tokens: {
+        Row: {
+          team_id: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          team_id: string
+          token?: string
+        }
+        Update: {
+          team_id?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "point_team_tokens_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: true
+            referencedRelation: "point_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      point_teams: {
+        Row: {
+          color: string
+          created_at: string
+          id: string
+          name: string
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          color: string
+          created_at?: string
+          id?: string
+          name: string
+          room_id: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          id?: string
+          name?: string
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "point_teams_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "point_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       questions: {
         Row: {
           accept: string[]
@@ -297,6 +519,62 @@ export type Database = {
       }
       next_trip: { Args: { p_secret: string }; Returns: undefined }
       pause_game: { Args: { p_secret: string }; Returns: undefined }
+      pt_angle_diff: { Args: { a: number; b: number }; Returns: number }
+      pt_bearing: {
+        Args: { lat1: number; lat2: number; lng1: number; lng2: number }
+        Returns: number
+      }
+      pt_begin_round: {
+        Args: { p_idx: number; p_room: string }
+        Returns: undefined
+      }
+      pt_check_host: {
+        Args: { p_code: string; p_secret: string }
+        Returns: boolean
+      }
+      pt_create_room: { Args: Record<PropertyKey, never>; Returns: Json }
+      pt_guess: {
+        Args: { p_heading: number; p_token: string }
+        Returns: undefined
+      }
+      pt_host_room: {
+        Args: { p_secret: string }
+        Returns: {
+          city_lat: number | null
+          city_lng: number | null
+          city_name: string | null
+          city_order: number[]
+          code: string
+          created_at: string
+          id: string
+          phase: string
+          round_count: number
+          round_ends_at: string | null
+          round_index: number
+          round_seconds: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "point_rooms"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      pt_join: { Args: { p_code: string; p_name: string }; Returns: Json }
+      pt_my_team: { Args: { p_token: string }; Returns: Json }
+      pt_new_game: { Args: { p_secret: string }; Returns: undefined }
+      pt_next: { Args: { p_secret: string }; Returns: undefined }
+      pt_points: { Args: { err: number }; Returns: number }
+      pt_remove_team: {
+        Args: { p_secret: string; p_team: string }
+        Returns: undefined
+      }
+      pt_reveal: { Args: { p_secret: string }; Returns: undefined }
+      pt_settings: {
+        Args: { p_rounds: number; p_seconds: number; p_secret: string }
+        Returns: undefined
+      }
+      pt_start: { Args: { p_secret: string }; Returns: undefined }
       remove_team: {
         Args: { p_secret: string; p_team: string }
         Returns: undefined
