@@ -80,10 +80,10 @@ function Index() {
       <MinimalBackdrop mode="idle" paused={false} />
       <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
         <div className="glass w-full max-w-md rounded-3xl p-8 text-center shadow-2xl animate-rise">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Frågesport för storskärmen</p>
-          <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl" aria-label="På Spåret">
+          <h1 className="text-5xl font-black tracking-tight sm:text-6xl" aria-label="På Spåret">
             <TwistTitle />
           </h1>
+          <p className="mt-2 font-mono text-xs uppercase tracking-[0.3em] text-accent">med en twist</p>
           <button
             onClick={create}
             disabled={busy}
