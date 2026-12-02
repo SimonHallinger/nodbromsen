@@ -1,4 +1,8 @@
 # Roadmap
+- [ ] Tågresa längs riktig sträcka på storskärmen: skyddad ruttcache, satellitkarta och avslöjande. Blockerat: Google Maps måste anslutas av arbetsyteadministratör; publik Mapbox-token saknas.
+- [x] Vänta på alla låsta svar innan nästa ledtråd eller facit visas.
+- [x] Ge AI-ledtrådar utan poängrubriker.
+- [x] Lägg till en verklig tågvideofilm bakom frågesporten.
 - [x] Setupsida före väntrummet: inställningar, stadsval, redigerbara AI-ledtrådar och låst anslutning tills värden öppnar spelet.
 - [x] Lägg till valbart mörkt läge och kontrollera temaväxling.
 - [x] Skapa en JSON-fil med städer och frågor till varje stad.

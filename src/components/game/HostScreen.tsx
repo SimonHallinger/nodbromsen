@@ -3,7 +3,9 @@ import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { MinimalBackdrop } from "@/components/train/MinimalBackdrop";
+import { TrainVideoBackdrop } from "@/components/train/TrainVideoBackdrop";
+import { Button } from "@/components/ui/button";
+import { hasPendingAnswers } from "@/lib/game/progression";
 import { useRoom } from "@/lib/game/useRoom";
 import { POINTS, errMsg, lastBrake, scoresFor, type Team } from "@/lib/game/types";
 import { playSqueal, unlockAudio } from "@/lib/game/sound";
@@ -46,6 +48,7 @@ export function HostScreen({ code }: { code: string }) {
   const paused = room?.paused_remaining_ms != null;
   const tripBrakes = useMemo(() => brakes.filter((b) => b.trip_index === room?.trip_index), [brakes, room?.trip_index]);
   const scores = useMemo(() => scoresFor(teams, brakes), [teams, brakes]);
+  const waitingForAnswers = hasPendingAnswers(brakes, room?.trip_index ?? 0);
 
   // brake effect
   const lb = lastBrake(room);
@@ -62,14 +65,15 @@ export function HostScreen({ code }: { code: string }) {
 
   // clock driver
   useEffect(() => {
+    if (waitingForAnswers) { firedFor.current = ""; return; }
     if (!isHost || !secret || !room || room.phase !== "travel" || paused || !room.clue_ends_at) return;
-    const key = `${room.trip_index}:${room.clue_index}:${room.clue_ends_at}`;
+    const key = `${room.trip_index}:${room.clue_index}:${room.clue_ends_at}:${lb.seq}`;
     if (firedFor.current === key) return;
     if (now >= new Date(room.clue_ends_at).getTime()) {
       firedFor.current = key;
       void call(supabase.rpc("next_clue", { p_secret: secret, p_from: room.clue_index }));
     }
-  }, [now, isHost, secret, room, paused, call]);
+  }, [now, isHost, secret, room, paused, call, waitingForAnswers, lb.seq]);
 
   // all answered -> arrive after 3s
   const allAnswered = phase === "travel" && teams.length > 0 && teams.every((t) => tripBrakes.some((b) => b.team_id === t.id && b.answered));
@@ -83,11 +87,11 @@ export function HostScreen({ code }: { code: string }) {
     if (!secret || !room) return;
     unlockAudio();
     if (room.phase === "lobby") { if (teams.length) void call(supabase.rpc("start_game", { p_secret: secret })); }
-    else if (room.phase === "travel") void call(supabase.rpc("next_clue", { p_secret: secret, p_from: room.clue_index }));
+    else if (room.phase === "travel" && !waitingForAnswers) void call(supabase.rpc("next_clue", { p_secret: secret, p_from: room.clue_index }));
     else if (room.phase === "arrival") void call(supabase.rpc("show_scores", { p_secret: secret }));
     else if (room.phase === "scores") void call(supabase.rpc("next_trip", { p_secret: secret }));
     else if (room.phase === "final") void call(supabase.rpc("new_game", { p_secret: secret }));
-  }, [secret, room, teams.length, call]);
+  }, [secret, room, teams.length, call, waitingForAnswers]);
   const togglePause = useCallback(() => {
     if (!secret || room?.phase !== "travel") return;
     void call(supabase.rpc(paused ? "resume_game" : "pause_game", { p_secret: secret }));
@@ -128,7 +132,7 @@ export function HostScreen({ code }: { code: string }) {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-background" onMouseMove={poke}>
       <div className="@container relative aspect-video overflow-hidden" style={{ width: "min(100vw, 177.78vh)" }}>
-        <MinimalBackdrop mode={trainMode} paused={paused} />
+        <TrainVideoBackdrop paused={paused || waitingForAnswers || trainMode !== "travel"} />
         <div key={fx?.key ?? "still"} className={`absolute inset-0 p-[4.5cqw] ${fx ? "animate-shake" : ""}`}>
           {phase !== "lobby" && (
             <div className="flex items-start justify-between gap-[2cqw]">
@@ -174,6 +178,7 @@ export function HostScreen({ code }: { code: string }) {
                   <p className="text-[2.5cqw] font-extrabold leading-tight">{trip.clues[trip.clues.length - 1]}</p>
                 </div>
                 {paused && <p className="mt-[1cqw] font-mono text-[1.6cqw] font-black tracking-[0.4em] text-accent">PAUSAD</p>}
+                {waitingForAnswers && <p role="status" className="mt-[1cqw] text-[1.4cqw] font-semibold text-accent">Väntar på låsta svar…</p>}
                 <div className="mt-[1.4cqw] h-[0.35cqw] overflow-hidden rounded-full bg-foreground/10">
                   <div className="h-full rounded-full bg-accent transition-[width] duration-100 ease-linear" style={{ width: `${frac * 100}%` }} />
                 </div>
@@ -253,8 +258,8 @@ export function HostScreen({ code }: { code: string }) {
           {phase === "travel" ? (
             <>
               <Ctl onClick={togglePause}>{paused ? "Fortsätt" : "Pausa"}</Ctl>
-              <Ctl onClick={nextStep}>Nästa ledtråd →</Ctl>
-              <Ctl onClick={() => secret && void call(supabase.rpc("arrive", { p_secret: secret }))}>Visa svaret</Ctl>
+              <Ctl disabled={waitingForAnswers} onClick={nextStep}>Nästa ledtråd →</Ctl>
+              <Ctl disabled={waitingForAnswers} onClick={() => secret && !waitingForAnswers && void call(supabase.rpc("arrive", { p_secret: secret }))}>Visa svaret</Ctl>
               <Ctl onClick={fullscreen}>Helskärm</Ctl>
             </>
           ) : (
@@ -271,8 +276,8 @@ export function HostScreen({ code }: { code: string }) {
   );
 }
 
-function Ctl({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
-  return <button onClick={onClick} className="rounded-full px-[1.2cqw] py-[0.6cqw] text-[1cqw] font-bold transition hover:bg-foreground/10">{children}</button>;
+function Ctl({ onClick, children, disabled = false }: { onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
+  return <Button variant="ghost" disabled={disabled} onClick={onClick} className="h-auto rounded-full px-[1.2cqw] py-[0.6cqw] text-[1cqw] font-bold transition hover:bg-foreground/10">{children}</Button>;
 }
 
 function Center({ children }: { children: React.ReactNode }) {

@@ -22,6 +22,13 @@
       "when": 1796224142296,
       "tag": "0002_quiz_setup_before_lobby",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796224717923,
+      "tag": "0003_wait_for_locked_answers",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { canJoinGame, clueSchema, suggestionInput } from "@/lib/game/setup";
+import { canJoinGame, clueSchema, suggestionInput, cleanSuggestedClue } from "@/lib/game/setup";
 
 describe("Game setup", () => {
+  it("removes point prefixes from generated clue values", () => {
+    expect(cleanSuggestedClue("10 poäng: En stad vid havet.")).toBe("En stad vid havet.");
+    expect(cleanSuggestedClue("8 poäng: En hamnstad.")).toBe("En hamnstad.");
+    expect(cleanSuggestedClue("År 10 grundades staden.")).toBe("År 10 grundades staden.");
+  });
   it("blocks players until the host opens the room", () => {
     expect(canJoinGame({ joins_open: false })).toBe(false);
     expect(canJoinGame({ joins_open: true })).toBe(true);

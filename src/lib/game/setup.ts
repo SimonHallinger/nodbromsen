@@ -1,6 +1,9 @@
 import { z } from "zod";
 
 export const clueSchema = z.array(z.string().trim().min(1).max(600)).length(5);
+export function cleanSuggestedClue(text: string) {
+  return text.replace(/^\s*(?:\*\*)?(?:10|8|6|4|2)\s*(?:poäng|p)\s*[:.\-–]\s*(?:\*\*)?\s*/i, "").trim();
+}
 export const suggestionInput = z.object({
   code: z.string().regex(/^[A-Z]{4}$/),
   secret: z.string().uuid(),
