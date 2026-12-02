@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as HostCodeRouteImport } from './routes/host.$code'
 import { Route as PlayCodeRouteImport } from './routes/play.$code'
 import { Route as SetupCodeRouteImport } from './routes/setup.$code'
+import { Route as ApiPublicCitySuggestionRouteImport } from './routes/api/public/city-suggestion'
 import { Route as ApiPublicClueSuggestionsRouteImport } from './routes/api/public/clue-suggestions'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
 import { Route as PekaHostCodeRouteImport } from './routes/peka.host.$code'
@@ -36,6 +37,11 @@ const PlayCodeRoute = PlayCodeRouteImport.update({
 const SetupCodeRoute = SetupCodeRouteImport.update({
   id: '/setup/$code',
   path: '/setup/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCitySuggestionRoute = ApiPublicCitySuggestionRouteImport.update({
+  id: '/api/public/city-suggestion',
+  path: '/api/public/city-suggestion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicClueSuggestionsRoute =
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/host/$code': typeof HostCodeRoute
   '/play/$code': typeof PlayCodeRoute
   '/setup/$code': typeof SetupCodeRoute
+  '/api/public/city-suggestion': typeof ApiPublicCitySuggestionRoute
   '/api/public/clue-suggestions': typeof ApiPublicClueSuggestionsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/peka/host/$code': typeof PekaHostCodeRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/host/$code': typeof HostCodeRoute
   '/play/$code': typeof PlayCodeRoute
   '/setup/$code': typeof SetupCodeRoute
+  '/api/public/city-suggestion': typeof ApiPublicCitySuggestionRoute
   '/api/public/clue-suggestions': typeof ApiPublicClueSuggestionsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/peka/host/$code': typeof PekaHostCodeRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/host/$code': typeof HostCodeRoute
   '/play/$code': typeof PlayCodeRoute
   '/setup/$code': typeof SetupCodeRoute
+  '/api/public/city-suggestion': typeof ApiPublicCitySuggestionRoute
   '/api/public/clue-suggestions': typeof ApiPublicClueSuggestionsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/peka/host/$code': typeof PekaHostCodeRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/host/$code'
     | '/play/$code'
     | '/setup/$code'
+    | '/api/public/city-suggestion'
     | '/api/public/clue-suggestions'
     | '/api/public/tts'
     | '/peka/host/$code'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/host/$code'
     | '/play/$code'
     | '/setup/$code'
+    | '/api/public/city-suggestion'
     | '/api/public/clue-suggestions'
     | '/api/public/tts'
     | '/peka/host/$code'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/host/$code'
     | '/play/$code'
     | '/setup/$code'
+    | '/api/public/city-suggestion'
     | '/api/public/clue-suggestions'
     | '/api/public/tts'
     | '/peka/host/$code'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   HostCodeRoute: typeof HostCodeRoute
   PlayCodeRoute: typeof PlayCodeRoute
   SetupCodeRoute: typeof SetupCodeRoute
+  ApiPublicCitySuggestionRoute: typeof ApiPublicCitySuggestionRoute
   ApiPublicClueSuggestionsRoute: typeof ApiPublicClueSuggestionsRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
   PekaHostCodeRoute: typeof PekaHostCodeRoute
@@ -163,6 +176,13 @@ declare module '@tanstack/react-router' {
       path: '/setup/$code'
       fullPath: '/setup/$code'
       preLoaderRoute: typeof SetupCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/city-suggestion': {
+      id: '/api/public/city-suggestion'
+      path: '/api/public/city-suggestion'
+      fullPath: '/api/public/city-suggestion'
+      preLoaderRoute: typeof ApiPublicCitySuggestionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/clue-suggestions': {
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   HostCodeRoute: HostCodeRoute,
   PlayCodeRoute: PlayCodeRoute,
   SetupCodeRoute: SetupCodeRoute,
+  ApiPublicCitySuggestionRoute: ApiPublicCitySuggestionRoute,
   ApiPublicClueSuggestionsRoute: ApiPublicClueSuggestionsRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,
   PekaHostCodeRoute: PekaHostCodeRoute,

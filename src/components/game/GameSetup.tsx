@@ -111,6 +111,63 @@ export function GameSetup({ code }: { code: string }) {
   const allRounds = (): Round[] => Array.from({ length: rounds }, (_, i) =>
     i === cur ? { city, clues } : list[i] ?? { city: "", clues: ["", "", "", "", ""] });
   const filled = (x: Round) => x.city.trim().length >= 2 && clueSchema.safeParse(x.clues).success;
+  const snap = useRef<Round[]>([]);
+  snap.current = allRounds();
+  const curRef = useRef(cur); curRef.current = cur;
+  const tried = useRef(new Set<number>());
+  const [filling, setFilling] = useState<number | null>(null);
+  const empty = (x: Round) => !x.city.trim() && x.clues.every((c) => !c.trim());
+
+  const pickCity = async (exclude: string[]) => {
+    const response = await fetch("/api/public/city-suggestion", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code, secret, exclude }),
+    });
+    if (!response.ok) throw new Error("Kunde inte välja en stad just nu");
+    const text = await response.text();
+    for (const line of text.split("\n").reverse()) {
+      if (!line.trim()) continue;
+      const event = JSON.parse(line) as { type?: string; city?: string; clues?: unknown };
+      if (event.type === "result" && event.city) return { city: event.city, clues: clueSchema.parse(event.clues) };
+      if (event.type === "error") break;
+    }
+    throw new Error("AI kunde inte välja en stad. Försök igen eller skriv en egen.");
+  };
+
+  const fillRound = async (i: number) => {
+    setFilling(i); setError("");
+    try {
+      const exclude = snap.current.filter((_, j) => j !== i).map((x) => x.city.trim()).filter(Boolean);
+      const round = await pickCity(exclude);
+      if (!empty(snap.current[i] ?? { city: "", clues: [] }) && !tried.current.has(-1 - i)) return;
+      if (curRef.current === i) { attempted.current = round.city; setCity(round.city); setClues(round.clues); setSuggestions([]); }
+      else setList((prev) => { const next = [...prev]; next[i] = round; return next; });
+      const data = snap.current.map((x, j) => j === i ? round : x);
+      await supabase.rpc("nb_save_setup_rounds", {
+        p_secret: secret!, p_rounds_data: data.map((x) => ({ city: x.city.trim(), clues: x.clues.map((c) => c.trim()) })),
+        p_rounds: data.length, p_seconds: seconds, p_open: false,
+      });
+    } catch (e) {
+      if (curRef.current === i) setError(errMsg(e));
+    } finally {
+      tried.current.delete(-1 - i);
+      setFilling(null);
+    }
+  };
+
+  const newCity = (i: number) => {
+    tried.current.add(-1 - i);
+    void fillRound(i);
+  };
+
+  useEffect(() => {
+    if (!ready || !allowed || !secret || filling !== null || generating) return;
+    const i = snap.current.findIndex((x, j) => empty(x) && !tried.current.has(j));
+    if (i < 0) return;
+    tried.current.add(i);
+    void fillRound(i);
+  }, [ready, allowed, secret, filling, generating, rounds]);
+
   const switchRound = (i: number) => {
     if (generating || i === cur) return;
     const next = allRounds(); setList(next); setCur(i);
@@ -174,10 +231,14 @@ export function GameSetup({ code }: { code: string }) {
           <input id="setup-city" value={city} maxLength={100} placeholder="Till exempel Göteborg" className="mt-3 h-12 w-full rounded-lg border border-input bg-card px-4 text-lg outline-hidden focus:ring-2 focus:ring-ring" onChange={(e) => { setCity(e.target.value); setSuggestions([]); setSaved(false); setError(""); }} />
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-semibold">Ledtrådar</h2>
-            <Button variant="outline" disabled={generating || city.trim().length < 2} onClick={() => void generate(city)}>
+            <div className="flex flex-wrap gap-2">
+            <Button variant="outline" disabled={generating || filling !== null} onClick={() => newCity(cur)}><Sparkles />Ny stad</Button>
+            <Button variant="outline" disabled={generating || filling !== null || city.trim().length < 2} onClick={() => void generate(city)}>
               {generating ? <Loader2 className="animate-spin" /> : <RefreshCw />} {generating ? "Skapar förslag…" : "Nya AI-förslag"}
             </Button>
+            </div>
           </div>
+          {filling !== null && <p role="status" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin text-accent" />AI väljer städer och skriver ledtrådar… (runda {filling + 1})</p>}
           {generating && <p role="status" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Sparkles className="size-4 text-accent" />{received ? "Förslagen tar form…" : "AI förbereder ledtrådar…"}</p>}
           <div className="mt-5 space-y-5">
             {POINTS.map((points, i) => (
@@ -194,7 +255,7 @@ export function GameSetup({ code }: { code: string }) {
         </section>
         <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-6">
           <Button variant="outline" disabled={saving || generating} onClick={() => void save(false)}><Save />{saved ? "Sparat" : "Spara"}</Button>
-          <Button disabled={saving || generating || !allRounds().some(filled)} onClick={() => void save(true)}>{saving ? <Loader2 className="animate-spin" /> : <ArrowRight />}Öppna väntrummet</Button>
+          <Button disabled={saving || generating || filling !== null || !allRounds().some(filled)} onClick={() => void save(true)}>{saving ? <Loader2 className="animate-spin" /> : <ArrowRight />}Öppna väntrummet</Button>
         </footer>
       </div>
     </main>

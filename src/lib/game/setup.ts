@@ -25,3 +25,8 @@ export const setupSchema = z.object({
 export function canJoinGame(room: { joins_open: boolean }) {
   return room.joins_open;
 }
+export const citySuggestionInput = z.object({
+  code: z.string().regex(/^[A-Z]{4}$/),
+  secret: z.string().uuid(),
+  exclude: z.array(z.string().max(100)).max(20).default([]),
+});
