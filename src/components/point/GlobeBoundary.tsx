@@ -25,9 +25,9 @@ export function GlobeFallback() {
   );
 }
 
-export class GlobeBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class GlobeBoundary extends Component<{ children: ReactNode; fallback?: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   override componentDidCatch(error: unknown) { console.warn("Globe failed", error); }
-  override render() { return this.state.failed ? <GlobeFallback /> : this.props.children; }
+  override render() { return this.state.failed ? (this.props.fallback ?? <GlobeFallback />) : this.props.children; }
 }

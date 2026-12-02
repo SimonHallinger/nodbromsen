@@ -64,10 +64,12 @@ export function PointHost({ code }: { code: string }) {
     return { id: g.id, color: t?.color ?? "#fff", label: `${t?.name ?? "?"} ${Math.round(g.error_deg ?? 0)}°`, heading: g.heading ?? 0 };
   }) : [];
 
+  const flat = <Suspense fallback={null}><Globe2D target={target} revealed={revealed} arrows={arrows} spin={room.phase !== "round"} /></Suspense>;
+
   return (
     <main className="relative h-dvh overflow-hidden bg-[#070b16]">
-      {webgl === false ? <Suspense fallback={null}><Globe2D target={target} revealed={revealed} arrows={arrows} spin={room.phase !== "round"} /></Suspense> : webgl && (
-        <GlobeBoundary>
+      {webgl === false ? flat : webgl && (
+        <GlobeBoundary fallback={flat}>
           <Suspense fallback={null}>
             <Globe target={target} revealed={revealed} arrows={arrows} spin={room.phase !== "round"} />
           </Suspense>
