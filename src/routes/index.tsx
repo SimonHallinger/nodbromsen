@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { MinimalBackdrop } from "@/components/train/MinimalBackdrop";
@@ -18,6 +18,37 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
+const TITLE_WORDS = ["På", "Spåret"];
+
+/** Startsidans titel: bokstäverna lutar lite och rätar på sig vid hovring. */
+function TwistTitle() {
+  return (
+    <span aria-hidden="true" className="title-twist">
+      {TITLE_WORDS.map((word, w) => {
+        const offset = TITLE_WORDS.slice(0, w).reduce((s, x) => s + x.length, 0);
+        return (
+          <span key={word} className={w ? "text-accent" : "text-foreground"}>
+            {word.split("").map((ch, j) => {
+              const i = offset + j;
+              const tilt = (i % 2 ? 1 : -1) * 3.5;
+              return (
+                <span
+                  key={`${word}-${i}`}
+                  className="title-twist__ch"
+                  style={{ "--i": i, "--r": `${tilt}deg` } as CSSProperties}
+                >
+                  {ch}
+                </span>
+              );
+            })}
+            {w < TITLE_WORDS.length - 1 ? <span className="inline-block w-[0.3em]" /> : null}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
 
 function Index() {
   const navigate = useNavigate();
@@ -50,7 +81,9 @@ function Index() {
       <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
         <div className="glass w-full max-w-md rounded-3xl p-8 text-center shadow-2xl animate-rise">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Frågesport för storskärmen</p>
-          <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl">På Spåret</h1>
+          <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl" aria-label="På Spåret">
+            <TwistTitle />
+          </h1>
           <button
             onClick={create}
             disabled={busy}
