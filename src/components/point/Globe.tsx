@@ -4,16 +4,11 @@ import { Html, OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
 import { HOME, centralAngle, destination } from "@/lib/point/scoring";
 
-export type GlobeArrow = { id: string; color: string; label: string; heading: number };
-export type GlobeProps = {
-  target: { name: string; lat: number; lng: number } | null;
-  revealed?: boolean;
-  arrows: GlobeArrow[];
-  spin: boolean;
-};
+import { journeyCamera, flightStart, type GlobeProps, type Place } from "@/lib/point/journey";
+export type { GlobeProps, GlobeArrow } from "@/lib/point/journey";
 
 const R = 1;
-const TRUTH = "#ff9a3c";
+const TRUTH = "#f2cc58";
 function toVec(lat: number, lng: number, r = R) {
   const phi = ((90 - lat) * Math.PI) / 180;
   const theta = ((lng + 180) * Math.PI) / 180;
@@ -46,7 +41,7 @@ function useEarthTextures() {
       // Cloudy land/sea pattern
       const nw = 512, nh = 256;
       const nc = document.createElement("canvas"); nc.width = nw; nc.height = nh;
-      const ng = nc.getContext("2d")!;
+      const ng = nc.getContext("2d"); if (!ng) return;
       const img = ng.createImageData(nw, nh);
       for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) {
         let n = 0, amp = 0.5, f = 6 / nw;
@@ -57,7 +52,7 @@ function useEarthTextures() {
       ng.putImageData(img, 0, 0);
 
       const c = document.createElement("canvas"); c.width = W; c.height = H;
-      const g = c.getContext("2d")!;
+      const g = c.getContext("2d"); if (!g) return;
       g.fillStyle = "#0a1f3d"; g.fillRect(0, 0, W, H);
       g.globalAlpha = 0.18; g.globalCompositeOperation = "screen"; g.drawImage(nc, 0, 0, W, H);
       g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
@@ -70,7 +65,7 @@ function useEarthTextures() {
       g.strokeStyle = "#8ee8ff"; g.lineWidth = 2; g.stroke(path);
 
       const gc = document.createElement("canvas"); gc.width = W; gc.height = H;
-      const gg = gc.getContext("2d")!;
+      const gg = gc.getContext("2d"); if (!gg) return;
       gg.fillStyle = "#000"; gg.fillRect(0, 0, W, H);
       gg.strokeStyle = "rgba(60,180,255,0.5)"; gg.lineWidth = 8; gg.stroke(path);
       gg.strokeStyle = "#7fe0ff"; gg.lineWidth = 2.5; gg.stroke(path);
@@ -113,26 +108,26 @@ function Tag({ position, color, children, big, refEl }: { position: THREE.Vector
   return (
     <Html position={position} center zIndexRange={[big ? 20 : 10, 0]}>
       <div ref={refEl} style={{ borderColor: color, boxShadow: `0 0 12px ${color}66`, transition: "opacity .4s" }}
-        className={`pointer-events-none -translate-y-4 whitespace-nowrap rounded-sm border bg-background/80 px-2 py-0.5 font-bold text-foreground backdrop-blur-sm ${big ? "text-lg" : "text-xs"}`}>
+        className={`pointer-events-none ${refEl ? "-translate-y-12" : "-translate-y-4"} whitespace-nowrap rounded-sm border bg-background/80 px-2 py-0.5 font-bold text-foreground backdrop-blur-sm ${big ? "text-lg" : "text-xs"}`}>
         {children}
       </div>
     </Html>
   );
 }
 
-function Arc({ to, color, label, delay, width, highlight }: { to: { lat: number; lng: number }; color: string; label?: string; delay: number; width: number; highlight?: boolean }) {
-  const pts = useMemo(() => arcPoints(HOME, to), [to]);
+function Arc({ origin, reduced, to, color, label, delay, width, highlight }: { origin: Place; reduced: boolean; to: { lat: number; lng: number }; color: string; label?: string; delay: number; width: number; highlight?: boolean }) {
+  const pts = useMemo(() => arcPoints(origin, to), [origin.lat, origin.lng, to]);
   const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 200, width, 8, false), [pts, width]);
   const glowGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 200, width * 3, 8, false), [pts, width]);
   const head = useRef<THREE.Mesh>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const t0 = useRef<number | null>(null);
   const curve = useMemo(() => new THREE.CatmullRomCurve3(pts), [pts]);
-  const end = pts[pts.length - 1]!;
+  const end = pts.at(-1) ?? toVec(to.lat, to.lng);
   useEffect(() => () => { geo.dispose(); glowGeo.dispose(); }, [geo, glowGeo]);
   useFrame(({ clock }) => {
     if (t0.current === null) t0.current = clock.elapsedTime;
-    const p = Math.min(1, Math.max(0, (clock.elapsedTime - t0.current - delay) / 1.8));
+    const p = reduced ? 1 : Math.min(1, Math.max(0, (clock.elapsedTime - t0.current - delay) / (highlight ? 4 : 1.8)));
     const e = 1 - Math.pow(1 - p, 3);
     for (const g of [geo, glowGeo]) { const n = g.index ? g.index.count : 0; g.setDrawRange(0, Math.floor((n * e) / 6) * 6); }
     if (head.current) {
@@ -192,7 +187,7 @@ function Orbits() {
     <group ref={g}>
       {[[1.55, 0.35, 0.2], [1.8, -0.25, 0.9], [2.1, 0.15, -0.6]].map(([r, x, z], i) => (
         <mesh key={i} rotation={[Math.PI / 2 + (x ?? 0), 0, z ?? 0]}>
-          <ringGeometry args={[r!, r! + 0.004, 160]} />
+          <ringGeometry args={[r ?? 1.55, (r ?? 1.55) + 0.004, 160]} />
           <meshBasicMaterial color="#5fb0ff" transparent opacity={0.18} side={THREE.DoubleSide} depthWrite={false} />
         </mesh>
       ))}
@@ -201,37 +196,28 @@ function Orbits() {
   );
 }
 
-function CameraRig({ focus, controls }: { focus: THREE.Vector3 | null; controls: React.RefObject<any> }) {
+function CameraRig({ origin, target, revealed, count, spin, reduced }: { origin: Place; target: Place | null; revealed: boolean; count: number; spin: boolean; reduced: boolean }) {
   const { camera } = useThree();
-  const until = useRef(0);
-  const goal = useRef<THREE.Vector3 | null>(null);
-  useEffect(() => {
-    if (!focus) { goal.current = null; return; }
-    goal.current = focus.clone().normalize().multiplyScalar(camera.position.length());
-    until.current = performance.now() + 2600;
-  }, [focus, camera]);
-  useFrame((_, d) => {
-    if (!goal.current || performance.now() > until.current) return;
-    const k = 1 - Math.exp(-Math.min(d, 0.05) * 3);
-    const len = camera.position.length();
-    camera.position.lerp(goal.current, k).setLength(len);
-    controls.current?.update();
+  const began = useRef<number | null>(null);
+  useEffect(() => { began.current = null; }, [origin.lat, origin.lng, target?.name, revealed]);
+  useFrame(({ clock }, delta) => {
+    if (spin && !revealed) return;
+    began.current ??= clock.elapsedTime;
+    const shot = journeyCamera(origin, revealed ? target : null, clock.elapsedTime - began.current, count, reduced);
+    const goal = toVec(shot.focus.lat, shot.focus.lng, shot.distance);
+    camera.position.lerp(goal, reduced ? 1 : 1 - Math.exp(-Math.min(delta, 0.05) * 3));
+    camera.lookAt(0, 0, 0);
   });
   return null;
 }
 
-function Earth({ target, revealed, arrows, spin }: GlobeProps) {
+function Earth({ origin = HOME, target, revealed = false, arrows, spin }: GlobeProps) {
   const tex = useEarthTextures();
   const atmo = useMemo(atmoMat, []), rim = useMemo(rimMat, []);
-  const controls = useRef<any>(null);
-  const dist = target ? centralAngle(HOME.lat, HOME.lng, target.lat, target.lng) : 0;
-  const focus = useMemo(() => {
-    if (!target) return null;
-    const a = toVec(HOME.lat, HOME.lng).normalize(), b = toVec(target.lat, target.lng).normalize();
-    return revealed ? a.add(b).normalize().lerp(a, 0.35) : b;
-  }, [target, revealed]);
-  const animating = !!target;
-  const homeTag = useMemo(() => toVec(HOME.lat, HOME.lng, R + 0.02), []);
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => { const media = matchMedia("(prefers-reduced-motion: reduce)"); const sync = () => setReduced(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
+  const dist = target ? centralAngle(origin.lat, origin.lng, target.lat, target.lng) : 0;
+  const homeTag = useMemo(() => toVec(origin.lat, origin.lng, R + 0.02), [origin.lat, origin.lng]);
   return (
     <>
       <mesh>
@@ -242,19 +228,19 @@ function Earth({ target, revealed, arrows, spin }: GlobeProps) {
       <mesh scale={1.001}><sphereGeometry args={[R, 96, 96]} /><primitive object={rim} attach="material" /></mesh>
       <mesh scale={1.18}><sphereGeometry args={[R, 96, 96]} /><primitive object={atmo} attach="material" /></mesh>
       <Orbits />
-      <mesh position={toVec(HOME.lat, HOME.lng, R + 0.004)}><sphereGeometry args={[0.018, 16, 16]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
-      {tex && <Tag position={homeTag} color="#8ee8ff">Göteborg</Tag>}
+      <mesh position={toVec(origin.lat, origin.lng, R + 0.004)}><sphereGeometry args={[0.018, 16, 16]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
+      {tex && <Tag position={homeTag} color="#8ee8ff">{origin.name}</Tag>}
       {target && <TargetMarker lat={target.lat} lng={target.lng} name={target.name} />}
       {target && revealed && (
         <>
           {arrows.map((a, i) => (
-            <Arc key={a.id + target.name} to={destination(HOME.lat, HOME.lng, a.heading, dist)} color={a.color} label={a.label} delay={1.4 + i * 0.45} width={0.005} />
+            <Arc origin={origin} reduced={reduced} key={a.id + target.name} to={destination(origin.lat, origin.lng, a.heading, dist)} color={a.color} label={a.label} delay={1.4 + i * 0.45} width={0.005} />
           ))}
-          <Arc key={"truth" + target.name} to={target} color={TRUTH} delay={1.4 + arrows.length * 0.45 + 0.5} width={0.007} />
+          <Arc origin={origin} reduced={reduced} highlight key={"truth" + target.name} to={target} color={TRUTH} delay={flightStart(arrows.length)} width={0.007} />
         </>
       )}
-      <CameraRig focus={focus} controls={controls} />
-      <OrbitControls ref={controls} enableZoom={false} enablePan={false} autoRotate={spin && !animating} autoRotateSpeed={0.6} />
+      <CameraRig origin={origin} target={target} revealed={revealed} count={arrows.length} spin={spin} reduced={reduced} />
+      <OrbitControls enabled={!revealed} enableZoom={false} enablePan={false} autoRotate={spin && !target && !reduced} autoRotateSpeed={0.6} />
     </>
   );
 }

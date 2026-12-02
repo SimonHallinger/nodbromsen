@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Byt tågvideon till förarperspektiv längs spåret, helst norra Europa.
+- [x] Peka på staden: kedjeresa med dynamisk startpunkt och korrekt rättning.
+- [x] Peka på staden: mobilradar, haptik, låsljud, riktningsfeedback och bullseye inom 5°.
+- [x] Peka på staden: kameraflygning och faktaruta i både 3D och reservgloben; verifiera hela rundflödet.
 - [ ] Tågresa längs riktig sträcka på storskärmen: skyddad ruttcache, satellitkarta och avslöjande. Blockerat: Google Maps måste anslutas av arbetsyteadministratör; publik Mapbox-token saknas.
 - [x] Vänta på alla låsta svar innan nästa ledtråd eller facit visas.
 - [x] Ge AI-ledtrådar utan poängrubriker.

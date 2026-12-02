@@ -29,6 +29,13 @@
       "when": 1796224717923,
       "tag": "0003_wait_for_locked_answers",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796225182162,
+      "tag": "0004_point_chain_journey",
+      "breakpoints": true
     }
   ]
 }

@@ -67,6 +67,8 @@
   --color-ticket: var(--ticket);
   --color-ticket-foreground: var(--ticket-foreground);
   --color-station: var(--station);
+  --color-space: var(--space);
+  --color-qr: var(--qr);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
   --color-sidebar: var(--sidebar);
@@ -80,6 +82,9 @@
 }
 
 :root {
+  --space: oklch(0.16 0.035 260);
+  --qr: oklch(1 0 0);
+  --scene-truth: oklch(0.85 0.15 85);
   color-scheme: light;
   --radius: 0.875rem;
   --background: oklch(0.975 0.003 260);
@@ -171,6 +176,19 @@
 .theme-toggle {
   bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
+
+.point-radar { background: var(--card); box-shadow: inset 0 0 35px color-mix(in oklch, var(--accent) 12%, transparent), 0 0 25px color-mix(in oklch, var(--accent) 10%, transparent); }
+.radar-sweep { background: conic-gradient(from 0deg, transparent 70%, color-mix(in oklch, var(--accent) 18%, transparent) 100%); animation: radar-scan 5s linear infinite; }
+.radar-needle { animation: radar-pulse 1.6s ease-in-out infinite; }
+.bullseye-award { animation: bullseye-in .6s ease-out both; }
+@media (max-width: 767px) {
+  .point-host[data-reveal="true"] [data-scene-ready] { bottom: 45%; }
+  .point-host[data-phase="round"] [data-scene-ready] { top: 200px; bottom: 70px; }
+}
+@keyframes radar-scan { to { transform: rotate(360deg); } }
+@keyframes radar-pulse { 50% { opacity: .55; } }
+@keyframes bullseye-in { from { opacity: 0; transform: scale(.7); } 65% { transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .radar-sweep, .radar-needle, .bullseye-award { animation: none; } }
 
 @keyframes nb-shake {
   0%,100% { transform: translate(0,0); }

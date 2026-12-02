@@ -92,6 +92,7 @@ export type Database = {
       }
       point_cities: {
         Row: {
+          country: string | null
           id: number
           lat: number
           lng: number
@@ -99,12 +100,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          country?: string | null
           id?: number
           lat: number
           lng: number
           name: string
         }
         Update: {
+          country?: string | null
           id?: number
           lat?: number
           lng?: number
@@ -211,13 +214,18 @@ export type Database = {
       }
       point_rooms: {
         Row: {
+          city_country: string | null
           city_lat: number | null
           city_lng: number | null
           city_name: string | null
           city_order: number[]
           code: string
           created_at: string
+          distance_km: number | null
           id: string
+          origin_lat: number
+          origin_lng: number
+          origin_name: string
           phase: string
           round_count: number
           round_ends_at: string | null
@@ -226,13 +234,18 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          city_country?: string | null
           city_lat?: number | null
           city_lng?: number | null
           city_name?: string | null
           city_order?: number[]
           code: string
           created_at?: string
+          distance_km?: number | null
           id?: string
+          origin_lat?: number
+          origin_lng?: number
+          origin_name?: string
           phase?: string
           round_count?: number
           round_ends_at?: string | null
@@ -240,13 +253,18 @@ export type Database = {
           round_seconds?: number
         }
         Update: {
+          city_country?: string | null
           city_lat?: number | null
           city_lng?: number | null
           city_name?: string | null
           city_order?: number[]
           code?: string
           created_at?: string
+          distance_km?: number | null
           id?: string
+          origin_lat?: number
+          origin_lng?: number
+          origin_name?: string
           phase?: string
           round_count?: number
           round_ends_at?: string | null
@@ -567,13 +585,18 @@ export type Database = {
       pt_host_room: {
         Args: { p_secret: string }
         Returns: {
+          city_country: string | null
           city_lat: number | null
           city_lng: number | null
           city_name: string | null
           city_order: number[]
           code: string
           created_at: string
+          distance_km: number | null
           id: string
+          origin_lat: number
+          origin_lng: number
+          origin_name: string
           phase: string
           round_count: number
           round_ends_at: string | null
