@@ -29,4 +29,5 @@ export const citySuggestionInput = z.object({
   code: z.string().regex(/^[A-Z]{4}$/),
   secret: z.string().uuid(),
   exclude: z.array(z.string().max(100)).max(20).default([]),
+  region: z.string().max(40).optional(),
 });

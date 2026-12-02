@@ -118,10 +118,10 @@ export function GameSetup({ code }: { code: string }) {
   const [filling, setFilling] = useState<number | null>(null);
   const empty = (x: Round) => !x.city.trim() && x.clues.every((c) => !c.trim());
 
-  const pickCity = async (exclude: string[]) => {
+  const pickCity = async (exclude: string[], region?: string) => {
     const response = await fetch("/api/public/city-suggestion", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code, secret, exclude }),
+      body: JSON.stringify({ code, secret, exclude, region }),
     });
     if (!response.ok) throw new Error("Kunde inte välja en stad just nu");
     const text = await response.text();
@@ -134,38 +134,43 @@ export function GameSetup({ code }: { code: string }) {
     throw new Error("AI kunde inte välja en stad. Försök igen eller skriv en egen.");
   };
 
-  const fillRound = async (i: number) => {
-    setFilling(i); setError("");
-    try {
-      const exclude = snap.current.filter((_, j) => j !== i).map((x) => x.city.trim()).filter(Boolean);
-      const round = await pickCity(exclude);
-      if (!empty(snap.current[i] ?? { city: "", clues: [] }) && !tried.current.has(-1 - i)) return;
-      if (curRef.current === i) { attempted.current = round.city; setCity(round.city); setClues(round.clues); setSuggestions([]); }
-      else setList((prev) => { const next = [...prev]; next[i] = round; return next; });
-      const data = snap.current.map((x, j) => j === i ? round : x);
+  const REGIONS = ["Europa", "Asien", "Nordamerika", "Sydamerika", "Afrika", "Oceanien", "Mellanöstern", "Norden"];
+  const fillRounds = async (indices: number[], force: boolean) => {
+    setFilling(indices.length ? indices.length : null); setError("");
+    const taken = snap.current.filter((_, j) => !indices.includes(j)).map((x) => x.city.trim()).filter(Boolean);
+    const results = new Map<number, Round>();
+    const used = new Set(taken.map((x) => x.toLowerCase()));
+    const offset = Math.floor(Math.random() * REGIONS.length);
+    await Promise.allSettled(indices.map(async (i, k) => {
+      try {
+        const round = await pickCity(taken, indices.length > 1 ? REGIONS[(offset + k) % REGIONS.length] : undefined);
+        if (used.has(round.city.toLowerCase())) return;
+        if (!force && !empty(snap.current[i] ?? { city: "", clues: [] })) return;
+        used.add(round.city.toLowerCase()); results.set(i, round);
+        if (curRef.current === i) { attempted.current = round.city; setCity(round.city); setClues(round.clues); setSuggestions([]); }
+        else setList((prev) => { const next = [...prev]; next[i] = round; return next; });
+      } catch (e) {
+        if (curRef.current === i) setError(errMsg(e));
+      }
+    }));
+    if (results.size) {
+      const data = snap.current.map((x, j) => results.get(j) ?? x);
       await supabase.rpc("nb_save_setup_rounds", {
         p_secret: secret!, p_rounds_data: data.map((x) => ({ city: x.city.trim(), clues: x.clues.map((c) => c.trim()) })),
         p_rounds: data.length, p_seconds: seconds, p_open: false,
       });
-    } catch (e) {
-      if (curRef.current === i) setError(errMsg(e));
-    } finally {
-      tried.current.delete(-1 - i);
-      setFilling(null);
     }
+    setFilling(null);
   };
 
-  const newCity = (i: number) => {
-    tried.current.add(-1 - i);
-    void fillRound(i);
-  };
+  const newCity = (i: number) => { void fillRounds([i], true); };
 
   useEffect(() => {
     if (!ready || !allowed || !secret || filling !== null || generating) return;
-    const i = snap.current.findIndex((x, j) => empty(x) && !tried.current.has(j));
-    if (i < 0) return;
-    tried.current.add(i);
-    void fillRound(i);
+    const todo = snap.current.map((x, j) => (empty(x) && !tried.current.has(j) ? j : -1)).filter((j) => j >= 0);
+    if (!todo.length) return;
+    todo.forEach((j) => tried.current.add(j));
+    void fillRounds(todo, false);
   }, [ready, allowed, secret, filling, generating, rounds]);
 
   const switchRound = (i: number) => {
@@ -238,7 +243,7 @@ export function GameSetup({ code }: { code: string }) {
             </Button>
             </div>
           </div>
-          {filling !== null && <p role="status" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin text-accent" />AI väljer städer och skriver ledtrådar… (runda {filling + 1})</p>}
+          {filling !== null && <p role="status" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin text-accent" />AI väljer {filling === 1 ? "stad" : "städer"} och skriver ledtrådar…</p>}
           {generating && <p role="status" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Sparkles className="size-4 text-accent" />{received ? "Förslagen tar form…" : "AI förbereder ledtrådar…"}</p>}
           <div className="mt-5 space-y-5">
             {POINTS.map((points, i) => (
