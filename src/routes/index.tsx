@@ -51,7 +51,6 @@ function Index() {
         <div className="glass w-full max-w-md rounded-3xl p-8 text-center shadow-2xl animate-rise">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Frågesport för storskärmen</p>
           <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl">På Spåret</h1>
-          <p className="mt-3 text-muted-foreground">Gissa svaret utifrån ledtrådarna. Ju tidigare ni svarar, desto fler poäng.</p>
           <button
             onClick={create}
             disabled={busy}

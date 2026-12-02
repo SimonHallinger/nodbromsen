@@ -41,3 +41,4 @@ use the editor.
 - Pointing score math lives in SQL (pt_bearing/pt_angle_diff/pt_points); src/lib/point/scoring.ts mirrors it for tests – change both together. Raw headings stay in point_guess_raw until pt_reveal.
 - Globe (three/R3F) loads via React.lazy on an ssr:false route; earth texture is drawn from public/land.json (Natural Earth, public domain) on a canvas.
 - Hosts without WebGL get src/components/point/Globe2D.tsx (canvas orthographic globe, same props/look as Globe.tsx); keep both in sync. Why: some host browsers cannot create a WebGL context.
+- Theme switching lives in the root layout and uses semantic CSS tokens with a browser-local preference restored after hydration. Why: both game modes share the theme without SSR storage access or changing other players' preferences.
