@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { TrainWindow } from "@/components/train/TrainWindow";
+import { MinimalBackdrop } from "@/components/train/MinimalBackdrop";
 import { errMsg } from "@/lib/game/types";
 
 export const Route = createFileRoute("/")({
@@ -46,7 +46,7 @@ function Index() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background">
-      <TrainWindow mode="idle" paused={false} brakeSeq={0} timeOfDay={1} station="Nödbromsen C" />
+      <MinimalBackdrop mode="idle" paused={false} />
       <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
         <div className="glass w-full max-w-md rounded-3xl p-8 text-center shadow-2xl animate-rise">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Frågesport på räls</p>

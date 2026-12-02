@@ -3,7 +3,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { TrainWindow } from "@/components/train/TrainWindow";
+import { MinimalBackdrop } from "@/components/train/MinimalBackdrop";
 import { useRoom } from "@/lib/game/useRoom";
 import { POINTS, errMsg, lastBrake, scoresFor, type Team } from "@/lib/game/types";
 import { playSqueal, unlockAudio } from "@/lib/game/sound";
@@ -115,7 +115,6 @@ export function HostScreen({ code }: { code: string }) {
   if (isHost === false) return <Center>Den här webbläsaren är inte värd för rum <b className="font-mono">{code}</b>. <Link to="/play/$code" params={{ code }} className="underline">Gå med som lag</Link></Center>;
   if (!room || isHost === null) return <Center>Laddar…</Center>;
 
-  const tod = phase === "lobby" ? 3 : room.trip_index % 5;
   const trainMode = phase === "lobby" ? "lobby" : phase === "travel" ? "travel" : "arrival";
   const playUrl = `${origin}/play/${code}`;
   const tripTotal = room.trip_order.length || room.trip_count;
@@ -123,9 +122,9 @@ export function HostScreen({ code }: { code: string }) {
   const frac = Math.min(1, remaining / (room.clue_seconds * 1000));
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black" onMouseMove={poke}>
+    <div className="fixed inset-0 flex items-center justify-center bg-background" onMouseMove={poke}>
       <div className="@container relative aspect-video overflow-hidden" style={{ width: "min(100vw, 177.78vh)" }}>
-        <TrainWindow mode={trainMode} paused={paused} brakeSeq={lb.seq} timeOfDay={tod} station={phase === "lobby" ? "Nödbromsen C" : (trip?.destination ?? "")} />
+        <MinimalBackdrop mode={trainMode} paused={paused} />
         <div key={fx?.key ?? "still"} className={`absolute inset-0 p-[4.5cqw] ${fx ? "animate-shake" : ""}`}>
           {phase !== "lobby" && (
             <div className="flex items-start justify-between gap-[2cqw]">

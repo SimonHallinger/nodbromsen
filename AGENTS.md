@@ -34,7 +34,7 @@ use the editor.
 - host_secret, team tokens, answers and questions live in tables with no anon grants (room_secrets, team_tokens, brake_answers, questions); clues/answers are exposed only via get_trip/get_answers by phase. Why: prevents cheating via the public API.
 - Answer grading runs in SQL (nb_norm/nb_is_correct); src/lib/game/normalize.ts mirrors it for tests — change both together.
 - The host's browser drives the clue clock (calls next_clue/arrive); the server only stores clue_ends_at.
-- Train background is a pure canvas engine in src/components/train/TrainWindow.tsx; no video/audio files (squeal is synthesized with Web Audio).
+- Backgrounds are image-free and minimal (src/components/train/MinimalBackdrop.tsx); TrainWindow canvas landscape is no longer used. Why: user wants Apple-inspired minimalism, no painted scenery. Squeal is synthesized with Web Audio.
 - All UI copy is Swedish; never use names, logos or music from existing TV shows.
 - Player QR/URL on preview hosts points to the published site (src/lib/game/publicUrl.ts). Why: preview requires Lovable sign-in.
 - "Peka på staden" mode is separate: point_* tables + pt_* RPCs, src/lib/point, src/components/point, routes /peka/*. Why: independent game loop from the train quiz.
