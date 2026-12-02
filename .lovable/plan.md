@@ -1,36 +1,41 @@
-# Kartresa till rundans stad (ersätter tågvideon)
+# Tågvideor per världsdel
 
 ## Mål
-Under en runda visar storskärmen en satellitkarta från Google Maps som långsamt flyger från en punkt utanför staden in mot stadens mitt. Kameran når centrum när sista ledtråden visas, och vid facit stannar den över destinationen.
+Storskärmen spelar en tågvideo från förarhytten som passar rundans resmål. En resa till Japan får till exempel ett japanskt tåg och en resa till Italien ett sydeuropeiskt landskap. Dagens video från Bergensbanen blir standard för Norden och används som reserv.
 
-## Val av teknik
-Google Maps (satellitbild, svagt lutad vy) i stället för Google Earth-liknande 3D. Skälet är att värdens webbläsare tidigare inte kunde visa 3D (WebGL saknades), och en vanlig satellitkarta fungerar även där. 3D-läget finns under Optionella idéer.
+## Regioner och videor
+Varje region får en tyst, beskuren förarhyttsfilm på 1–2 minuter som loopar, med samma ton som dagens video:
 
-## Upplevelse
-- Start: ca 25–40 km utanför staden från ett slumpat håll, ingen text, inga etiketter, inga kartknappar.
-- Ledtråd 1–5: kameran rör sig mjukt närmare och zoomar in steg för steg. Rörelsen följer rundans klocka och pausar när spelet pausas eller ett lag har dragit nödbromsen.
-- Sista ledtråden: kameran är över stadens mitt.
-- Facit: stadens namn visas och kameran zoomar ut lite för överblick.
-- Om kartan inte kan laddas visas dagens tågvideo som reserv.
+| Region | Typ av miljö |
+|---|---|
+| Norden | Bergensbanen (finns redan) |
+| Väst-/Centraleuropa | Alper eller landsbygd (Schweiz, Österrike, Tyskland) |
+| Sydeuropa/Medelhavet | Italien, Spanien eller Portugal |
+| Östeuropa | Polen, Tjeckien eller Baltikum |
+| Asien | Japan, Indien eller Kina |
+| Nordamerika | USA eller Kanada |
+| Sydamerika | Anderna eller Brasilien |
+| Afrika & Mellanöstern | Marocko, Sydafrika eller Turkiet |
+| Oceanien | Australien eller Nya Zeeland |
 
-## Steg
-1. Koppla Google Maps (kort i chatten, "Managed by Lovable" – ingen egen nyckel behövs).
-2. Ny kartkomponent för värdskärmen som laddar kartan med satellitbild utan etiketter, POI eller kontroller.
-3. Startpunkt räknas ut från stadens koordinater (finns redan på rundans fråga) med slumpad riktning och fast avstånd.
-4. Koordinaterna lämnas bara ut till värdens skärm via en värdskyddad hämtning, så spelarna inte kan se vart resan går.
-5. HostScreen visar kartan i stället för tågvideon under rundan; tågvideon behålls som reserv.
-6. Uppdatera projektreglerna om bakgrunden.
+Bara filmer med fri licens (Wikimedia Commons, CC BY/CC BY-SA eller public domain) tas med. Varje film får en egen rad för upphovsperson och licens i hörnet, precis som idag. Saknas en lämplig fri film för en region används närmaste region eller Bergensbanen. Jag rapporterar i så fall vilka regioner som fick reserv.
+
+## Val av video
+- Regionen räknas ut från stadens koordinater, som rundorna redan har.
+- Bara värdskärmen får veta regionen, och bara för pågående runda, så spelarna inte kan läsa ut svaret.
+- Saknar staden koordinater spelas Bergensbanen.
+- Nästa rundas video laddas i förväg så att den startar direkt.
+
+## Att tänka på
+Videon avslöjar ungefär vilken världsdel resan går till redan från första ledtråden. Det gör spelet något lättare, men det är så funktionen var tänkt.
 
 ## Tekniska detaljer
-- Maps JavaScript API laddas asynkront med browser-nyckeln (`VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`), `loading=async`, callback och tracking-`channel`.
-- `mapTypeId: "satellite"`, `disableDefaultUI`, `clickableIcons: false`, `keyboardShortcuts: false`, `gestureHandling: "none"`, inga etiketter (satellit utan hybrid).
-- Kamera: `map.moveCamera({ center, zoom, heading })` i `requestAnimationFrame`, interpolerad med easing från startpunkt (zoom ~10) till centrum (zoom ~14) utifrån `(clue_index + andel av clue-tid)/5`.
-- Startpunkt: `turf`-fri destinationsberäkning (bäring + avstånd på sfär) i en liten hjälpfunktion med Vitest-test.
-- Koordinater: ny SECURITY DEFINER-RPC `nb_trip_coords(p_secret)` som returnerar lat/lng för aktuell runda endast med giltig host_secret.
-- Kart-rendering och live-anrop kan inte testas i sandlådan; behöver provas på den publicerade sidan.
-- Ingen kostnad per kartvisning tas via servern; kartan laddas direkt i värdens webbläsare, en gång per spel.
+- Ladda ner kandidater från Wikimedia Commons i /tmp, klipp ut och beskär till 16:9, ta bort ljud och komprimera med ffmpeg (H.264, ~720p, ~6–10 MB). Ladda upp med `lovable-assets` som `train-cab-<region>.mp4.asset.json` plus en poster-jpg.
+- `src/lib/game/trainRegion.ts`: `regionFor(lat, lng)` med enkla lat/lng-rutor, plus en Vitest-test per region med kända städer (Tokyo → asien, Rom → syd, Lima → sydamerika osv.).
+- `src/components/train/trainVideos.ts`: karta region → { video, poster, attribution, licenseUrl }.
+- `TrainVideoBackdrop` tar en `region`-prop och byter `src`. Bakgrunden förblir ljudlös, och reglerna för paus och reducerad rörelse gäller som förut.
+- Ny SECURITY DEFINER-RPC `nb_trip_region(p_secret)`: returnerar bara regionnamnet (inte koordinater) för aktuell runda efter host_secret-kontroll. Värdskärmen hämtar den vid ny runda.
+- AGENTS.md: regeln om tågvideon uppdateras till flera regionvideor med licensrad.
 
 ## Optionella idéer
-- Google Earth-liknande 3D (fotorealistiska 3D-tiles via `Map3DElement`) med flygning in i staden; kräver att värdens dator klarar 3D.
-- Riktig tågrutt från Routes API (kräver serverhämtning och cache).
-- Street View-promenad mot centrum (`StreetViewPanorama`, hoppar mellan bilder längs vägen). Avråds som standard: skyltar och butiksnamn avslöjar staden direkt, rörelsen blir hackig och täckningen saknas i många länder. Kan funka som kort klipp vid facit.
+- Flera videor per region som slumpas, så att det blir variation när samma region kommer igen.
