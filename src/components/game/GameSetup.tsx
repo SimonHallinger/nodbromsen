@@ -1,0 +1,171 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Check, Loader2, RefreshCw, Save, Sparkles } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { clueSchema, setupSchema } from "@/lib/game/setup";
+import { errMsg, POINTS } from "@/lib/game/types";
+
+export function GameSetup({ code }: { code: string }) {
+  const navigate = useNavigate();
+  const [secret, setSecret] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const [allowed, setAllowed] = useState(false);
+  const [city, setCity] = useState("");
+  const [clues, setClues] = useState<string[]>(["", "", "", "", ""]);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [rounds, setRounds] = useState(1);
+  const [seconds, setSeconds] = useState(30);
+  const [generating, setGenerating] = useState(false);
+  const [received, setReceived] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
+  const attempted = useRef("");
+  const active = useRef(false);
+  const cityRef = useRef(city);
+  cityRef.current = city;
+
+  useEffect(() => {
+    let cancelled = false;
+    const stored = localStorage.getItem(`nb_host_${code}`);
+    if (!stored) { setReady(true); return; }
+    setSecret(stored);
+    void supabase.rpc("nb_get_setup", { p_secret: stored }).then(({ data, error }) => {
+      if (cancelled) return;
+      const parsed = setupSchema.safeParse(data);
+      if (error || !parsed.success || parsed.data.code !== code) { setReady(true); return; }
+      const setup = parsed.data;
+      if (setup.joins_open || setup.phase !== "lobby") {
+        void navigate({ to: "/host/$code", params: { code } });
+        return;
+      }
+      setAllowed(true); setCity(setup.city); setClues(setup.clues);
+      setRounds(setup.city ? setup.rounds : 1); setSeconds(setup.seconds);
+      attempted.current = setup.city;
+      setReady(true);
+    });
+    return () => { cancelled = true; };
+  }, [code, navigate]);
+
+  const generate = async (requestedCity: string) => {
+    if (!secret || active.current || requestedCity.trim().length < 2) return;
+    active.current = true;
+    attempted.current = requestedCity;
+    setGenerating(true); setReceived(false); setError("");
+    try {
+      const response = await fetch("/api/public/clue-suggestions", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, secret, city: requestedCity.trim() }),
+      });
+      if (!response.ok || !response.body) throw new Error("Kunde inte skapa AI-förslag just nu");
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let result: string[] | null = null;
+      const consume = (line: string) => {
+        const event: unknown = JSON.parse(line);
+        if (!event || typeof event !== "object" || !("type" in event)) return;
+        if (event.type === "progress") setReceived(true);
+        if (event.type === "error") throw new Error("Kunde inte skapa AI-förslag. Du kan skriva egna ledtrådar eller försöka igen.");
+        if (event.type === "result" && "clues" in event) result = clueSchema.parse(event.clues);
+      };
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        buffer += decoder.decode(chunk.value, { stream: true });
+        const lines = buffer.split("\n"); buffer = lines.pop() ?? "";
+        for (const line of lines) if (line.trim()) consume(line);
+      }
+      if (buffer.trim()) consume(buffer);
+      if (!result) throw new Error("AI-förslagen blev inte klara. Försök igen.");
+      if (cityRef.current === requestedCity) {
+        const valid = clueSchema.parse(result);
+        setSuggestions(valid);
+        setClues((current) => current.map((text, i) => text.trim() ? text : valid[i] ?? ""));
+        setSaved(false);
+      }
+    } catch (e) {
+      if (cityRef.current === requestedCity) setError(errMsg(e));
+    } finally {
+      active.current = false; setGenerating(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!ready || !allowed || generating || city.trim().length < 2 || attempted.current === city) return;
+    const timer = setTimeout(() => { void generate(city); }, 1400);
+    return () => clearTimeout(timer);
+  }, [city, ready, allowed, generating, secret]);
+
+  const save = async (open: boolean) => {
+    if (!secret) return;
+    const valid = clueSchema.safeParse(clues);
+    if (!valid.success || city.trim().length < 2) { setError("Ange en stad och fyll i alla fem ledtrådar."); return; }
+    setSaving(true); setError("");
+    const { error } = await supabase.rpc("nb_save_setup", {
+      p_secret: secret, p_city: city.trim(), p_clues: valid.data,
+      p_rounds: rounds, p_seconds: seconds, p_open: open,
+    });
+    setSaving(false);
+    if (error) { setError(errMsg(error)); return; }
+    setSaved(true);
+    if (open) void navigate({ to: "/host/$code", params: { code } });
+    else toast.success("Inställningarna är sparade");
+  };
+
+  if (!ready) return <main className="grid min-h-dvh place-items-center bg-background text-muted-foreground">Laddar…</main>;
+  if (!allowed) return <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-background p-6"><h1 className="text-xl font-semibold">Bara värden kan förbereda spelet</h1><Link to="/" className="text-accent underline">Till start</Link></main>;
+
+  return (
+    <main className="min-h-dvh bg-background px-5 pb-24 pt-8 text-foreground sm:px-8 sm:pt-12">
+      <div className="mx-auto max-w-3xl">
+        <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-6">
+          <div><p className="text-sm font-medium text-accent">På Spåret</p><h1 className="mt-1 text-3xl font-bold">Förbered spelet</h1></div>
+          <span className="flex items-center gap-2 text-sm text-muted-foreground"><span className="size-2 rounded-full bg-gold" />Väntrummet stängt</span>
+        </header>
+        <section className="grid gap-6 border-b border-border py-7 sm:grid-cols-2">
+          <div><label htmlFor="setup-rounds" className="mb-2 block text-sm font-semibold">Antal rundor</label>
+            <select id="setup-rounds" className="h-11 w-full rounded-lg border border-input bg-card px-3" value={rounds} onChange={(e) => { setRounds(Number(e.target.value)); setSaved(false); }}>
+              {[1, 3, 5, 8, 12].map((n) => <option key={n} value={n}>{n} {n === 1 ? "runda" : "rundor"}</option>)}
+            </select>
+          </div>
+          <div><label htmlFor="setup-seconds" className="mb-2 block text-sm font-semibold">Sekunder per ledtråd</label>
+            <select id="setup-seconds" className="h-11 w-full rounded-lg border border-input bg-card px-3" value={seconds} onChange={(e) => { setSeconds(Number(e.target.value)); setSaved(false); }}>
+              {[20, 30, 45, 60].map((n) => <option key={n} value={n}>{n} sekunder</option>)}
+            </select>
+          </div>
+        </section>
+        <section className="py-7">
+          <label htmlFor="setup-city" className="block text-lg font-semibold">{rounds === 1 ? "Stad" : "Första stad"}</label>
+          {rounds > 1 && <p className="mt-1 text-sm text-muted-foreground">Övriga {rounds - 1} rundor: slumpade städer från frågebanken</p>}
+          <input id="setup-city" value={city} maxLength={100} placeholder="Till exempel Göteborg" className="mt-3 h-12 w-full rounded-lg border border-input bg-card px-4 text-lg outline-hidden focus:ring-2 focus:ring-ring" onChange={(e) => { setCity(e.target.value); setSuggestions([]); setSaved(false); setError(""); }} />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-semibold">Ledtrådar</h2>
+            <Button variant="outline" disabled={generating || city.trim().length < 2} onClick={() => void generate(city)}>
+              {generating ? <Loader2 className="animate-spin" /> : <RefreshCw />} {generating ? "Skapar förslag…" : "Nya AI-förslag"}
+            </Button>
+          </div>
+          {generating && <p role="status" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Sparkles className="size-4 text-accent" />{received ? "Förslagen tar form…" : "AI förbereder ledtrådar…"}</p>}
+          <div className="mt-5 space-y-5">
+            {POINTS.map((points, i) => (
+              <div key={points} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3">
+                <label htmlFor={`clue-${points}`} className="pt-3 font-mono text-xl font-bold text-accent">{points}<span className="block text-xs font-normal text-muted-foreground">poäng</span></label>
+                <div className="min-w-0">
+                  <textarea id={`clue-${points}`} aria-label={`Ledtråd för ${points} poäng`} rows={3} maxLength={600} value={clues[i] ?? ""} placeholder={i === 0 ? "Den svåraste ledtråden" : i === 4 ? "Den tydligaste ledtråden" : "Ledtråd"} className="w-full resize-y rounded-lg border border-input bg-card px-4 py-3 leading-relaxed outline-hidden focus:ring-2 focus:ring-ring" onChange={(e) => { const value = e.target.value; setClues((current) => current.map((text, index) => index === i ? value : text)); setSaved(false); }} />
+                  {suggestions[i] && suggestions[i] !== clues[i] && <div className="mt-2 flex items-start gap-2 text-sm text-muted-foreground"><Sparkles className="mt-0.5 size-4 shrink-0 text-accent" /><p className="min-w-0 flex-1">{suggestions[i]}</p><Button variant="ghost" size="icon" aria-label={`Använd AI-förslag för ${points} poäng`} title="Använd förslag" onClick={() => { setClues((current) => current.map((text, index) => index === i ? suggestions[i] ?? text : text)); setSaved(false); }}><Check /></Button></div>}
+                </div>
+              </div>
+            ))}
+          </div>
+          {error && <p role="alert" className="mt-5 text-sm text-destructive">{error}</p>}
+        </section>
+        <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-6">
+          <Button variant="outline" disabled={saving || generating} onClick={() => void save(false)}><Save />{saved ? "Sparat" : "Spara"}</Button>
+          <Button disabled={saving || generating || city.trim().length < 2 || !clueSchema.safeParse(clues).success} onClick={() => void save(true)}>{saving ? <Loader2 className="animate-spin" /> : <ArrowRight />}Öppna väntrummet</Button>
+        </footer>
+      </div>
+    </main>
+  );
+}

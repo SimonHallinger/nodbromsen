@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { MinimalBackdrop } from "@/components/train/MinimalBackdrop";
 import { useRoom } from "@/lib/game/useRoom";
@@ -12,6 +12,7 @@ import { playerOrigin } from "@/lib/game/publicUrl";
 type BrakeFx = { key: number; team: Team | undefined; points: number };
 
 export function HostScreen({ code }: { code: string }) {
+  const navigate = useNavigate();
   const { room, teams, brakes, trip, answers, missing } = useRoom(code);
   const [secret, setSecret] = useState<string | null>(null);
   const [isHost, setIsHost] = useState<boolean | null>(null);
@@ -19,6 +20,9 @@ export function HostScreen({ code }: { code: string }) {
   const [fx, setFx] = useState<BrakeFx | null>(null);
   const [controlsVisible, setControlsVisible] = useState(true);
   const [origin, setOrigin] = useState("");
+  useEffect(() => {
+    if (isHost && room && !room.joins_open) void navigate({ to: "/setup/$code", params: { code } });
+  }, [isHost, room?.joins_open, code, navigate]);
   const seenSeq = useRef<number | null>(null);
   const firedFor = useRef<string>("");
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -113,7 +117,7 @@ export function HostScreen({ code }: { code: string }) {
 
   if (missing) return <Center>Rummet <b className="font-mono">{code}</b> finns inte. <Link to="/" className="underline">Till start</Link></Center>;
   if (isHost === false) return <Center>Den här webbläsaren är inte värd för rum <b className="font-mono">{code}</b>. <Link to="/play/$code" params={{ code }} className="underline">Gå med som lag</Link></Center>;
-  if (!room || isHost === null) return <Center>Laddar…</Center>;
+  if (!room || isHost === null || !room.joins_open) return <Center>Laddar…</Center>;
 
   const trainMode = phase === "lobby" ? "lobby" : phase === "travel" ? "travel" : "arrival";
   const playUrl = `${origin}/play/${code}`;
@@ -306,8 +310,7 @@ function Lobby(props: {
           </ul>
         </div>
         <div className="glass flex flex-wrap items-center gap-[2cqw] rounded-[2cqw] p-[1.4cqw]">
-          <Segment label="Rundor" options={[3, 5, 8, 12]} value={props.tripCount} onChange={(v) => props.onSettings(v, props.secs)} />
-          <Segment label="Sekunder per ledtråd" options={[20, 30, 45, 60]} value={props.secs} onChange={(v) => props.onSettings(props.tripCount, v)} />
+          <p className="text-[1.3cqw] text-muted-foreground">{props.tripCount} {props.tripCount === 1 ? "runda" : "rundor"} · {props.secs} sekunder per ledtråd</p>
         </div>
         <button onClick={props.onStart} disabled={props.teams.length === 0}
           className="rounded-[1.6cqw] bg-primary py-[1.4cqw] text-[2.8cqw] font-black tracking-wide text-primary-foreground shadow-2xl transition hover:brightness-110 disabled:opacity-40">

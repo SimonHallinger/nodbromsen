@@ -31,7 +31,7 @@ function Index() {
     if (error || !data) { toast.error(errMsg(error)); return; }
     const d = data as { code: string; host_secret: string };
     localStorage.setItem(`nb_host_${d.code}`, d.host_secret);
-    void navigate({ to: "/host/$code", params: { code: d.code } });
+    void navigate({ to: "/setup/$code", params: { code: d.code } });
   };
 
   const createPoint = async () => {

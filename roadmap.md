@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Setupsida före väntrummet: inställningar, stadsval, redigerbara AI-ledtrådar och låst anslutning tills värden öppnar spelet.
 - [x] Lägg till valbart mörkt läge och kontrollera temaväxling.
 - [x] Skapa en JSON-fil med städer och frågor till varje stad.
 - [x] Ta bort den markerade beskrivningen på startsidan.

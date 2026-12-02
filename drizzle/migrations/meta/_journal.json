@@ -15,6 +15,13 @@
       "when": 1796219025907,
       "tag": "0001_peka_pa_staden",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796224142296,
+      "tag": "0002_quiz_setup_before_lobby",
+      "breakpoints": true
     }
   ]
 }

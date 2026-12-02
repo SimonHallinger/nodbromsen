@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useRoom } from "@/lib/game/useRoom";
 import { POINTS, errMsg, scoresFor, type Team } from "@/lib/game/types";
+import { canJoinGame } from "@/lib/game/setup";
 
 export function PlayScreen({ code }: { code: string }) {
   const { room, teams, brakes, trip, answers, missing } = useRoom(code);
@@ -44,6 +45,7 @@ export function PlayScreen({ code }: { code: string }) {
 
   if (missing) return <Shell><Notice title="Rummet finns inte" body={`Koden ${code} hittades inte. Kontrollera koden på storskärmen.`} action={<Link to="/" className="underline">Till start</Link>} /></Shell>;
   if (!room || !ready) return <Shell><p className="text-center text-muted-foreground">Ansluter…</p></Shell>;
+  if (!canJoinGame(room)) return <Shell><Notice title="Spelet förbereds" body="Väntar på att värden öppnar väntrummet…" /></Shell>;
 
   if (!token || !teamId) {
     return (

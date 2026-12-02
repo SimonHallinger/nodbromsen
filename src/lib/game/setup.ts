@@ -1,0 +1,21 @@
+import { z } from "zod";
+
+export const clueSchema = z.array(z.string().trim().min(1).max(600)).length(5);
+export const suggestionInput = z.object({
+  code: z.string().regex(/^[A-Z]{4}$/),
+  secret: z.string().uuid(),
+  city: z.string().trim().min(2).max(100),
+});
+export const setupSchema = z.object({
+  code: z.string(),
+  joins_open: z.boolean(),
+  phase: z.string(),
+  rounds: z.number(),
+  seconds: z.number(),
+  city: z.string(),
+  clues: z.array(z.string()).length(5),
+});
+
+export function canJoinGame(room: { joins_open: boolean }) {
+  return room.joins_open;
+}

@@ -318,6 +318,7 @@ export type Database = {
           clues: string[]
           destination: string
           id: number
+          setup_room_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -325,14 +326,24 @@ export type Database = {
           clues: string[]
           destination: string
           id?: number
+          setup_room_id?: string | null
         }
         Update: {
           accept?: string[]
           clues?: string[]
           destination?: string
           id?: number
+          setup_room_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "questions_setup_room_id_fkey"
+            columns: ["setup_room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       room_secrets: {
         Row: {
@@ -366,6 +377,7 @@ export type Database = {
           code: string
           created_at: string
           id: string
+          joins_open: boolean
           last_brake: NonNullable<Json>
           paused_remaining_ms: number | null
           phase: string
@@ -381,6 +393,7 @@ export type Database = {
           code: string
           created_at?: string
           id?: string
+          joins_open?: boolean
           last_brake?: NonNullable<Json>
           paused_remaining_ms?: number | null
           phase?: string
@@ -395,6 +408,7 @@ export type Database = {
           code?: string
           created_at?: string
           id?: string
+          joins_open?: boolean
           last_brake?: NonNullable<Json>
           paused_remaining_ms?: number | null
           phase?: string
@@ -484,6 +498,7 @@ export type Database = {
       get_trip: { Args: { p_code: string }; Returns: Json }
       join_room: { Args: { p_code: string; p_name: string }; Returns: Json }
       my_team: { Args: { p_token: string }; Returns: Json }
+      nb_get_setup: { Args: { p_secret: string }; Returns: Json }
       nb_host_room: {
         Args: { p_secret: string }
         Returns: {
@@ -493,6 +508,7 @@ export type Database = {
           code: string
           created_at: string
           id: string
+          joins_open: boolean
           last_brake: NonNullable<Json>
           paused_remaining_ms: number | null
           phase: string
@@ -512,6 +528,17 @@ export type Database = {
         Returns: boolean
       }
       nb_norm: { Args: { t: string }; Returns: string }
+      nb_save_setup: {
+        Args: {
+          p_city: string
+          p_clues: string[]
+          p_open?: boolean
+          p_rounds: number
+          p_seconds: number
+          p_secret: string
+        }
+        Returns: undefined
+      }
       new_game: { Args: { p_secret: string }; Returns: undefined }
       next_clue: {
         Args: { p_from: number; p_secret: string }
