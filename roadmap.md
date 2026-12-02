@@ -5,4 +5,4 @@
 - [x] Nödbromsen: databas, startsida, värdskärm, tågfönster
 - [x] Mobilsidan /play/:code (gå med, nödbroms-handtag, svar, biljett, resultat, placering, återanslutning)
 - [x] Nytt läge: Peka på staden (glob, kompass, poäng)
-- [ ] Lägg in användarens riktiga frågor (väntar på nästa meddelande; just nu 5 provfrågor)
+- [x] Koppla stadsfilens 15 städer och 75 ledtrådar till frågesporten (följdfrågor visas inte i nuvarande spelläge).

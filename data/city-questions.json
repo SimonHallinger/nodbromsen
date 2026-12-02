@@ -1,0 +1,349 @@
+{
+  "title": "På Spåret – stadsfrågor",
+  "language": "sv",
+  "version": 1,
+  "clue_points": [
+    10,
+    8,
+    6,
+    4,
+    2
+  ],
+  "cities": [
+    {
+      "destination": "Stockholm",
+      "accept": [
+        "Sthlm"
+      ],
+      "clues": [
+        "Ett skepp som sjönk 1628 är i dag en av stadens stora sevärdheter.",
+        "Staden är byggd på fjorton öar där Mälaren möter Östersjön.",
+        "Nobelfesten hålls varje december i stadshuset.",
+        "Gamla stan och Djurgården är välkända stadsdelar här.",
+        "Vilken stad är Sveriges huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter regalskeppet som visas på ett museum här?",
+          "answer": "Vasa"
+        },
+        {
+          "question": "Vad heter slottet vid Mälaren där kungaparet bor?",
+          "answer": "Drottningholm"
+        }
+      ]
+    },
+    {
+      "destination": "Göteborg",
+      "accept": [
+        "Gbg",
+        "Goteborg"
+      ],
+      "clues": [
+        "Staden grundades 1621 av Gustav II Adolf.",
+        "Här arrangeras ett stort halvmaraton med ordet varv i namnet.",
+        "Göta älv rinner genom staden på väg mot havet.",
+        "Nöjesparken Liseberg och arenan Ullevi finns här.",
+        "Vilken stad är Sveriges näst största?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter nöjesparken i staden?",
+          "answer": "Liseberg"
+        },
+        {
+          "question": "Vad heter den stora filmfestival som hålls här varje år?",
+          "answer": "Göteborg Film Festival"
+        }
+      ]
+    },
+    {
+      "destination": "Malmö",
+      "accept": [
+        "Malmo"
+      ],
+      "clues": [
+        "En vriden skyskrapa blev ett nytt landmärke här 2005.",
+        "Staden var dansk innan Skåne blev svenskt 1658.",
+        "Möllevången och Västra Hamnen är områden i staden.",
+        "Här finns Turning Torso och den svenska anslutningen till Öresundsbron.",
+        "Vilken stad är Sveriges tredje största?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter stadens vridna skyskrapa?",
+          "answer": "Turning Torso"
+        },
+        {
+          "question": "Vilken dansk huvudstad ligger på andra sidan Öresundsbron?",
+          "answer": "Köpenhamn"
+        }
+      ]
+    },
+    {
+      "destination": "Uppsala",
+      "accept": [],
+      "clues": [
+        "Ett universitet grundat 1477 har satt sin prägel på staden.",
+        "Carl von Linné bodde och arbetade här.",
+        "Fyrisån rinner genom stadens centrum.",
+        "Här ligger Sveriges ärkebiskopssäte och en stor domkyrka.",
+        "Vilken universitetsstad ligger strax norr om Stockholm vid Fyrisån?"
+      ],
+      "questions": [
+        {
+          "question": "Vilken botaniker förknippas med staden och namngav arter?",
+          "answer": "Carl von Linné"
+        },
+        {
+          "question": "Vad heter ån som rinner genom staden?",
+          "answer": "Fyrisån"
+        }
+      ]
+    },
+    {
+      "destination": "Kiruna",
+      "accept": [],
+      "clues": [
+        "Delar av stadens centrum har flyttats för att göra plats för gruvverksamhet.",
+        "Staden ligger norr om polcirkeln.",
+        "Här finns en stor underjordisk järnmalmsgruva.",
+        "Ishotellet i Jukkasjärvi ligger i samma kommun.",
+        "Vilken stad i Norrbotten är känd för sin stadsflytt och gruva?"
+      ],
+      "questions": [
+        {
+          "question": "Vilket gruvbolag driver järnmalmsgruvan här?",
+          "answer": "LKAB"
+        },
+        {
+          "question": "Vad heter orten med det välkända ishotellet?",
+          "answer": "Jukkasjärvi"
+        }
+      ]
+    },
+    {
+      "destination": "Visby",
+      "accept": [],
+      "clues": [
+        "En medeltida handelsstad här finns med på Unescos världsarvslista.",
+        "Rosor och ruiner är två saker som staden ofta förknippas med.",
+        "Varje sommar samlas politiker här under Almedalsveckan.",
+        "En välbevarad ringmur omger den gamla stadskärnan.",
+        "Vilken stad är Gotlands största?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter den politiska veckan som hålls här på sommaren?",
+          "answer": "Almedalsveckan"
+        },
+        {
+          "question": "Vilket hav omger ön där staden ligger?",
+          "answer": "Östersjön"
+        }
+      ]
+    },
+    {
+      "destination": "Köpenhamn",
+      "accept": [
+        "Kobenhavn",
+        "Copenhagen"
+      ],
+      "clues": [
+        "Stadens namn har sitt ursprung i ord för köpmännens hamn.",
+        "Färgglada hus kantar kanalen Nyhavn.",
+        "En liten sjöjungfru sitter på en sten vid vattnet.",
+        "Nöjesparken Tivoli ligger nära centralstationen.",
+        "Vilken stad är Danmarks huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vem skrev sagan Den lilla sjöjungfrun?",
+          "answer": "Hans Christian Andersen"
+        },
+        {
+          "question": "Vad heter stadens berömda nöjespark från 1843?",
+          "answer": "Tivoli"
+        }
+      ]
+    },
+    {
+      "destination": "Oslo",
+      "accept": [],
+      "clues": [
+        "Staden hette tidigare Kristiania.",
+        "Här delas Nobels fredspris ut.",
+        "Ett operahus med ett tak man kan promenera på ligger vid vattnet.",
+        "Vigelandsparken och Holmenkollen hör till stadens sevärdheter.",
+        "Vilken stad är Norges huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vilket Nobelpris delas ut här?",
+          "answer": "Nobels fredspris"
+        },
+        {
+          "question": "Vad heter den välkända backhoppningsanläggningen i staden?",
+          "answer": "Holmenkollen"
+        }
+      ]
+    },
+    {
+      "destination": "Helsingfors",
+      "accept": [
+        "Helsinki"
+      ],
+      "clues": [
+        "En sjöfästning på öar utanför staden finns på Unescos världsarvslista.",
+        "Staden kallas Helsinki på landets andra stora språk.",
+        "En vit domkyrka står vid Senatstorget.",
+        "Staden ligger vid Finska viken och är landets största.",
+        "Vilken stad är Finlands huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter sjöfästningen utanför staden på svenska?",
+          "answer": "Sveaborg"
+        },
+        {
+          "question": "Vad heter staden på finska?",
+          "answer": "Helsinki"
+        }
+      ]
+    },
+    {
+      "destination": "London",
+      "accept": [],
+      "clues": [
+        "En stor brand förstörde delar av staden 1666.",
+        "Här finns ett museum med Rosettastenen.",
+        "Floden Themsen rinner genom staden.",
+        "Tower Bridge och Buckingham Palace ligger här.",
+        "Vilken stad är Storbritanniens huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter floden som rinner genom staden?",
+          "answer": "Themsen"
+        },
+        {
+          "question": "Vilket museum har Rosettastenen i sina samlingar?",
+          "answer": "British Museum"
+        }
+      ]
+    },
+    {
+      "destination": "Paris",
+      "accept": [],
+      "clues": [
+        "Ett tidigare kungligt palats har ett museum med en glaspyramid på gården.",
+        "Floden Seine delar staden.",
+        "Katedralen Notre-Dame ligger på en ö i floden.",
+        "Ett järntorn från världsutställningen 1889 är stadens mest kända landmärke.",
+        "Vilken stad är Frankrikes huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter museet som visar Mona Lisa?",
+          "answer": "Louvren"
+        },
+        {
+          "question": "Vad heter det berömda järntornet?",
+          "answer": "Eiffeltornet"
+        }
+      ]
+    },
+    {
+      "destination": "Rom",
+      "accept": [
+        "Roma",
+        "Rome"
+      ],
+      "clues": [
+        "En självständig stat ligger helt omgiven av staden.",
+        "Enligt en legend grundades staden av Romulus.",
+        "Besökare kastar mynt i Fontana di Trevi.",
+        "Här ligger Colosseum och Vatikanstaten.",
+        "Vilken stad är Italiens huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vad heter den självständiga staten inne i staden?",
+          "answer": "Vatikanstaten"
+        },
+        {
+          "question": "Vad heter den antika amfiteatern som är en av stadens största sevärdheter?",
+          "answer": "Colosseum"
+        }
+      ]
+    },
+    {
+      "destination": "Berlin",
+      "accept": [],
+      "clues": [
+        "En luftbro försörjde delar av staden under en blockad 1948–1949.",
+        "En mur delade staden under kalla kriget.",
+        "Floden Spree rinner genom staden.",
+        "Brandenburger Tor och riksdagshuset ligger här.",
+        "Vilken stad är Tysklands huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vilket år föll Berlinmuren?",
+          "answer": "1989"
+        },
+        {
+          "question": "Vad heter den berömda porten vid Pariser Platz?",
+          "answer": "Brandenburger Tor"
+        }
+      ]
+    },
+    {
+      "destination": "Tokyo",
+      "accept": [
+        "Tokio"
+      ],
+      "clues": [
+        "Staden hette tidigare Edo.",
+        "En berömd korsning i Shibuya fylls av fotgängare från alla håll.",
+        "Ett kejserligt palats ligger i stadens centrala delar.",
+        "Staden ligger på ön Honshu och är ett centrum för japansk politik.",
+        "Vilken stad är Japans huvudstad?"
+      ],
+      "questions": [
+        {
+          "question": "Vad hette staden innan den fick sitt nuvarande namn?",
+          "answer": "Edo"
+        },
+        {
+          "question": "På vilken japansk huvudö ligger staden?",
+          "answer": "Honshu"
+        }
+      ]
+    },
+    {
+      "destination": "New York",
+      "accept": [
+        "NYC",
+        "New York City"
+      ],
+      "clues": [
+        "Staden hette en gång New Amsterdam.",
+        "Fem stadsdelar bildar staden, bland annat Queens och Bronx.",
+        "Frihetsgudinnan står i hamnen.",
+        "Manhattan, Central Park och Times Square finns här.",
+        "Vilken amerikansk stad kallas ofta The Big Apple?"
+      ],
+      "questions": [
+        {
+          "question": "Vad hette staden när den var en nederländsk koloni?",
+          "answer": "New Amsterdam"
+        },
+        {
+          "question": "Vad heter den stora parken mitt på Manhattan?",
+          "answer": "Central Park"
+        }
+      ]
+    }
+  ]
+}
