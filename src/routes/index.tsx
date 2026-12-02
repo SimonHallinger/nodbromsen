@@ -8,9 +8,9 @@ import { errMsg } from "@/lib/game/types";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nödbromsen – frågesport för storskärmen" },
+      { title: "På Spåret – frågesport för storskärmen" },
       { name: "description", content: "Skapa ett spel på storskärmen och gå med från mobilen. Gissa svaret med så få ledtrådar som möjligt." },
-      { property: "og:title", content: "Nödbromsen – frågesport för storskärmen" },
+      { property: "og:title", content: "På Spåret – frågesport för storskärmen" },
       { property: "og:description", content: "Skapa ett spel på storskärmen och gå med från mobilen." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,8 +49,8 @@ function Index() {
       <MinimalBackdrop mode="idle" paused={false} />
       <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
         <div className="glass w-full max-w-md rounded-3xl p-8 text-center shadow-2xl animate-rise">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Frågesport på räls</p>
-          <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl">Nödbromsen</h1>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Frågesport för storskärmen</p>
+          <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl">På Spåret</h1>
           <p className="mt-3 text-muted-foreground">Gissa svaret utifrån ledtrådarna. Ju tidigare ni svarar, desto fler poäng.</p>
           <button
             onClick={create}

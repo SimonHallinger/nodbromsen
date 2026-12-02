@@ -29,13 +29,13 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Nödbromsen – project rules
+## På Spåret – project rules
 - All game writes go through SECURITY DEFINER RPCs (host_secret / team token); clients never write tables directly. Why: no sign-in, so secrets gate access.
 - host_secret, team tokens, answers and questions live in tables with no anon grants (room_secrets, team_tokens, brake_answers, questions); clues/answers are exposed only via get_trip/get_answers by phase. Why: prevents cheating via the public API.
 - Answer grading runs in SQL (nb_norm/nb_is_correct); src/lib/game/normalize.ts mirrors it for tests — change both together.
 - The host's browser drives the clue clock (calls next_clue/arrive); the server only stores clue_ends_at.
 - Backgrounds are image-free and minimal (src/components/train/MinimalBackdrop.tsx); TrainWindow canvas landscape is no longer used. Why: user wants Apple-inspired minimalism, no painted scenery. Squeal is synthesized with Web Audio.
-- All UI copy is Swedish; never use names, logos or music from existing TV shows.
+- All UI copy is Swedish. The app name "På Spåret" was chosen by the user (non-commercial use, their call); never add logos, music or graphics from existing TV shows.
 - Player QR/URL on preview hosts points to the published site (src/lib/game/publicUrl.ts). Why: preview requires Lovable sign-in.
 - "Peka på staden" mode is separate: point_* tables + pt_* RPCs, src/lib/point, src/components/point, routes /peka/*. Why: independent game loop from the train quiz.
 - Pointing score math lives in SQL (pt_bearing/pt_angle_diff/pt_points); src/lib/point/scoring.ts mirrors it for tests – change both together. Raw headings stay in point_guess_raw until pt_reveal.

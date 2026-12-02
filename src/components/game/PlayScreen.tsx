@@ -169,7 +169,7 @@ function Shell({ children, team, score, code, sub }: { children: React.ReactNode
           </div>
         </header>
       ) : (
-        <header className="px-4 py-4 text-center font-black tracking-tight">Nödbromsen</header>
+        <header className="px-4 py-4 text-center font-black tracking-tight">På Spåret</header>
       )}
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-8">{children}</div>
     </main>

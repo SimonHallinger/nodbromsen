@@ -4,9 +4,9 @@ import { PlayScreen } from "@/components/game/PlayScreen";
 export const Route = createFileRoute("/play/$code")({
   head: ({ params }) => ({
     meta: [
-      { title: `Spela ${params.code} – Nödbromsen` },
-      { name: "description", content: "Gå med i Nödbromsen från mobilen och svara när ni vet." },
-      { property: "og:title", content: "Nödbromsen – gå med" },
+      { title: `Spela ${params.code} – På Spåret` },
+      { name: "description", content: "Gå med i På Spåret från mobilen och svara när ni vet." },
+      { property: "og:title", content: "På Spåret – gå med" },
       { property: "og:description", content: "Gå med från mobilen och svara först." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
